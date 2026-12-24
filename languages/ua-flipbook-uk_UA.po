@@ -66,6 +66,12 @@ msgid "Free version allows 2 catalogs."
 msgstr "Безкоштовна версія дозволяє створити 2 каталоги."
 msgid "Free version allows up to 10 PDFs per catalog."
 msgstr "Безкоштовна версія дозволяє додати до 10 PDF-файлів у кожен каталог."
+msgid "Import external PDFs (one final HTTPS file URL per line)"
+msgstr "Імпорт зовнішніх PDF (по одному кінцевому HTTPS-посиланню в рядку)"
+
+msgid "Files are downloaded to the local uploads folder. Private-network hosts and redirects are blocked."
+msgstr "Файли завантажуються в локальну папку uploads. Доступ до приватних мереж і перенаправлення заблоковано."
+
 msgid "Open PDF"
 msgstr "Відкрити PDF"
 msgid "Download PDF"
