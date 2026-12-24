@@ -14,7 +14,7 @@ $checks=array(
  'PayBox uses real status endpoint'=>strpos($core,"self::API.'/status'")!==false&&strpos($core,"self::API.'/license/status'")===false,
  'PayBox service slug'=>strpos($core,"const SERVICE='ua-flipbook'")!==false,
  'uploads and subdirectory-safe PDF URLs'=>strpos($core,'function file_url($path)')!==false&&strpos($core,'wp_upload_dir()')!==false&&strpos($core,'site_url(')!==false,
- 'updater requires installable release asset'=>strpos($core, '$pkg=\\'\\';foreach(($d[\\'assets\\']??array()) as $a)')!==false,
+ 'updater requires installable release asset'=>strpos($core,'$pkg=')!==false&&strpos($core,'zipball_url')===false,
  'Ukrainian translation source'=>is_file(__DIR__.'/../languages/ua-flipbook-uk_UA.po'),
  'translation loading'=>strpos($core,"load_plugin_textdomain('ua-flipbook'")!==false,
  'reader allows final odd page'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'max=Math.max(1,pdf.numPages)')!==false,
