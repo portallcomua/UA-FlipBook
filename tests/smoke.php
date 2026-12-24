@@ -39,6 +39,7 @@ $checks=array(
  'root folder scan uses the same safe site-wide PDF index'=>strpos($core,'if($folder===\'.\'){$rootFiles=$this->all_pdfs($limit)')!==false,
  'internal and external PDF examples shown'=>strpos($core,'Internal folder path example:')!==false&&strpos($core,'External link example:')!==false,
  'admin cover preview is available'=>strpos($core,'data-cover-canvas')!==false&&strpos($core,'data-cover-prev')!==false&&strpos(file_get_contents(__DIR__.'/../assets/js/admin.js'),'lib.getDocument')!==false,
+ 'admin never fetches an unimported external PDF directly'=>strpos(file_get_contents(__DIR__.'/../assets/js/admin.js'),'pending.value.trim()')!==false,
  'admin supports multi-PDF upload'=>strpos($core,'function upload_pdfs')!==false&&strpos($core,'media_handle_upload')!==false,
  'external PDFs are imported to same-origin storage'=>strpos($core,'UAFB_Importer::download($external_url)')!==false,
  'legacy external URLs are migrated automatically'=>strpos($core,'function migrate_external_pdfs')!==false&&strpos($core,'uafb_external_pdf_migration_v2')!==false,
