@@ -152,3 +152,30 @@ msgstr "сторінок"
 
 msgid "Could not display this PDF. Download the original file instead."
 msgstr "Не вдалося відобразити цей PDF. Завантажте оригінальний файл."
+
+msgid "Free plan: up to 2 catalogs and 10 PDFs per catalog."
+msgstr "Безкоштовний тариф: до 2 каталогів і до 10 PDF у кожному."
+
+msgid "Catalogs used: %1$d / 2. Remaining: %2$d."
+msgstr "Каталогів використано: %1$d / 2. Залишилося: %2$d."
+
+msgid "PDFs in this catalog: %1$d / 10. Remaining: %2$d."
+msgstr "PDF у цьому каталозі: %1$d / 10. Залишилося: %2$d."
+
+msgid "PRO is active — unlimited catalogs and PDFs."
+msgstr "PRO активовано — кількість каталогів і PDF не обмежена."
+
+msgid "Buy PRO"
+msgstr "Придбати PRO"
+
+msgid "Payment link is not configured in UA Project Manager."
+msgstr "Посилання для придбання не налаштоване в UA Project Manager."
+
+msgid "Internal folder path example: wp-content/uploads/catalogs (relative to the WordPress root, without https:// or a leading slash)."
+msgstr "Приклад внутрішнього шляху до папки: wp-content/uploads/catalogs (відносно кореня WordPress, без https:// і без початкового слеша)."
+
+msgid "External link example: https://example.com/catalog.pdf"
+msgstr "Приклад зовнішнього посилання: https://example.com/catalog.pdf"
+
+msgid "For an individual local PDF, select it in the list below."
+msgstr "Щоб додати окремий локальний PDF, виберіть його зі списку нижче."
