@@ -7,7 +7,8 @@ Development branch: feature/wordpress-flipbook-v1
 ## Features
 
 - Recursive scan of PDF files in selected folders below the WordPress root.
-- Select individual PDF files and combine several folders/files into one catalog.
+- Upload multiple PDFs directly into the WordPress Media Library, scan the site-wide PDF collection, select individual files and combine several folders/files into one catalog.
+- Interactive PDF cover preview with page selection while editing a catalog.
 - One-click catalog creation from folders containing PDFs.
 - Editable catalog title/description and per-document display titles.
 - Use remote HTTPS PDF URLs without copying files to WordPress; catalog creation and editing store only the URL.
