@@ -1,0 +1,53 @@
+name: Build WordPress plugin release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, for example 1.0.0"
+        required: true
+        type: string
+      create_release:
+        description: "Publish a GitHub Release after building"
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer
+      - name: Install PHP dependencies
+        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+      - name: Vendor PDF.js locally
+        run: |
+          mkdir -p assets/vendor/pdfjs
+          npm pack pdfjs-dist@3.11.174
+          tar -xzf pdfjs-dist-3.11.174.tgz
+          cp package/build/pdf.min.js assets/vendor/pdfjs/pdf.min.js
+          cp package/build/pdf.worker.min.js assets/vendor/pdfjs/pdf.worker.min.js
+          rm -rf package pdfjs-dist-3.11.174.tgz
+      - name: Prepare installable ZIP
+        run: |
+          mkdir -p build/ua-flipbook
+          rsync -a --exclude='.git' --exclude='.github' --exclude='tests' --exclude='build' ./ build/ua-flipbook/
+          sed -i "s/Version: 1.0.0/Version: \${{ inputs.version }}/" build/ua-flipbook/ua-flipbook.php
+          sed -i "s/define('UAFB_VERSION', '1.0.0')/define('UAFB_VERSION', '\${{ inputs.version }}')/" build/ua-flipbook/ua-flipbook.php
+          cd build && zip -qr ua-flipbook.zip ua-flipbook
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ua-flipbook
+          path: build/ua-flipbook.zip
+      - name: Publish GitHub Release
+        if: inputs.create_release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v\${{ inputs.version }}
+          name: UA FlipBook v\${{ inputs.version }}
+          files: build/ua-flipbook.zip
+          generate_release_notes: true

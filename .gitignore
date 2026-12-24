@@ -1,0 +1,4 @@
+/vendor/
+/assets/vendor/pdfjs/
+/build/
+/*.zip

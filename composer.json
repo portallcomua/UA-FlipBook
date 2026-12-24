@@ -1,0 +1,13 @@
+{
+  "name": "portallcomua/ua-flipbook",
+  "description": "PDF text extraction for UA FlipBook WordPress plugin",
+  "type": "wordpress-plugin",
+  "require": {
+    "php": ">=7.4",
+    "smalot/pdfparser": "^2.11"
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  }
+}
