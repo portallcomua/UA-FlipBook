@@ -278,3 +278,9 @@ msgstr "Попередня сторінка"
 
 msgid "Next page"
 msgstr "Наступна сторінка"
+
+msgid "Could not display this PDF."
+msgstr "Не вдалося відобразити цей PDF."
+
+msgid "Close"
+msgstr "Закрити"
