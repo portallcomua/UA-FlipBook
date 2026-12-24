@@ -1,0 +1,53 @@
+name: Build installable preview ZIP
+on:
+  push:
+    branches: ["feature/wordpress-flipbook-v1"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer
+      - name: Install production PHP dependencies
+        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+      - name: Compile Ukrainian translation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext
+          msgfmt --check languages/ua-flipbook-uk_UA.po -o languages/ua-flipbook-uk_UA.mo
+      - name: Vendor PDF.js locally
+        run: |
+          mkdir -p assets/vendor/pdfjs
+          npm pack pdfjs-dist@3.11.174
+          tar -xzf pdfjs-dist-3.11.174.tgz
+          cp package/build/pdf.min.js assets/vendor/pdfjs/pdf.min.js
+          cp package/build/pdf.worker.min.js assets/vendor/pdfjs/pdf.worker.min.js
+          rm -rf package pdfjs-dist-3.11.174.tgz
+      - name: Validate production package
+        run: |
+          test -f vendor/autoload.php
+          test -s assets/vendor/pdfjs/pdf.min.js
+          test -s assets/vendor/pdfjs/pdf.worker.min.js
+          php -l ua-flipbook.php
+          php -l includes/class-uafb-plugin.php
+          php -l includes/class-uafb-importer.php
+          node --check assets/js/flipbook.js
+          node --check assets/js/admin.js
+      - name: Prepare installable ZIP
+        run: |
+          mkdir -p build/ua-flipbook
+          rsync -a --exclude='.git' --exclude='.github' --exclude='tests' --exclude='build' ./ build/ua-flipbook/
+          cd build
+          zip -qr ua-flipbook.zip ua-flipbook
+          unzip -t ua-flipbook.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ua-flipbook-installable
+          path: build/ua-flipbook.zip
+          retention-days: 14
