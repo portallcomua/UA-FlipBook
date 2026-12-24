@@ -242,3 +242,6 @@ msgstr "Відкрити %s"
 
 msgid "Preparing PDF…"
 msgstr "Підготовка PDF…"
+
+msgid "Some existing external PDFs could not be imported (%d). Edit the affected catalog and save it again."
+msgstr "Не вдалося імпортувати частину раніше доданих зовнішніх PDF (%d). Відредагуйте відповідний каталог і збережіть його повторно."
