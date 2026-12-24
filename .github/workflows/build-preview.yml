@@ -51,6 +51,7 @@ jobs:
           php -l includes/class-uafb-importer.php
           node --check assets/js/flipbook.js
           node --check assets/js/admin.js
+          php tests/smoke.php
       - name: Prepare installable ZIP
         run: |
           mkdir -p build/ua-flipbook
