@@ -50,6 +50,7 @@ $checks=array(
  'PDF.js and PageFlip runtime URLs are configured'=>strpos($core,'UAFB_PAGEFLIP_URL')!==false&&strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'UAFB_PAGEFLIP_URL')!==false,
  'cover previews are lazy-loaded'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'IntersectionObserver')!==false,
  'reader opens the selected cover PDF first'=>strpos($core,'usort($docs,function($a,$b)use($cover)')!==false,
+ 'reader remembers the last page per PDF'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'uafb-progress-')!==false,
  'catalog list shortcode is registered'=>strpos($core,"add_shortcode('ua_flipbook_catalogs'")!==false,
 );
 foreach($checks as $name=>$ok){echo($ok?'[OK] ':'[FAIL] ').$name.PHP_EOL;if(!$ok)exit(1);}
