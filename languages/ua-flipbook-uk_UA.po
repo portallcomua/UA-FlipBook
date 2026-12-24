@@ -215,3 +215,9 @@ msgstr "Не вдалося переглянути цю сторінку PDF."
 
 msgid "Preview cover"
 msgstr "Переглянути обкладинку"
+
+msgid "Upload PDF files"
+msgstr "Завантажити PDF-файли"
+
+msgid "Please select at least one PDF file."
+msgstr "Виберіть хоча б один PDF-файл."
