@@ -55,7 +55,7 @@ $checks=array(
  'external PDFs are downloaded only to temporary files for extraction'=>strpos($core,'UAFB_Importer::download_to_temp($path)')!==false&&strpos($core,'@unlink($temp)')!==false,
  'external PDF indexing is queued'=>strpos($core,"add_action('uafb_index_external_pdf'")!==false&&strpos($core,'wp_schedule_single_event')!==false,
  'external PDF indexing publishes extracted text'=>strpos($core,"'post_content'=>$text")!==false,
- 'PDF proxy emits valid HTTP content headers'=>strpos($core,"header('Content-Type: application/pdf')")!==false&&strpos($core,"header('Content-Length: '.$size)")!==false,
+ 'PDF proxy emits valid HTTP content headers'=>strpos($core,"header('Content-Type: application/pdf')")!==false&&strpos($core,'header(\'Content-Length: \'.$size)')!==false,
  'external PDF proxy validates catalog membership'=>strpos($core,'in_array($url,$files,true)')!==false,
  'PDF.js uses byte range support'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'disableRange:false')!==false,
  'catalog list shortcode is registered'=>strpos($core,"add_shortcode('ua_flipbook_catalogs'")!==false,
