@@ -39,6 +39,7 @@ $checks=array(
  'site-wide PDF scan includes plugin and theme directories'=>strpos($core,"array('plugins','themes','mu-plugins')")===false,
  'root folder scan uses the same safe site-wide PDF index'=>strpos($core,'if($folder===\'.\'){$rootFiles=$this->all_pdfs($limit)')!==false,
  'internal and external PDF examples shown'=>strpos($core,'Internal folder path example:')!==false&&strpos($core,'External link example:')!==false,
+ 'admin cover preview is available'=>strpos($core,'data-cover-canvas')!==false&&strpos($core,'data-cover-prev')!==false&&strpos(file_get_contents(__DIR__.'/../assets/js/admin.js'),'pdfjsLib.getDocument')!==false,
  'PDF.js loader is shared'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'var pdfjsPromise=null')!==false
 );
 foreach($checks as $name=>$ok){echo($ok?'[OK] ':'[FAIL] ').$name.PHP_EOL;if(!$ok)exit(1);}
