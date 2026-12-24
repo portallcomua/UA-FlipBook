@@ -53,6 +53,7 @@ jobs:
           node --check assets/js/admin.js
           php tests/smoke.php
           grep -q 'Content-Type: application/pdf' includes/class-uafb-plugin.php
+          grep -q 'Accept-Ranges: bytes' includes/class-uafb-plugin.php
       - name: Prepare installable ZIP
         run: |
           mkdir -p build/ua-flipbook
