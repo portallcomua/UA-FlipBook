@@ -18,6 +18,12 @@ $checks=array(
  'Ukrainian translation source'=>is_file(__DIR__.'/../languages/ua-flipbook-uk_UA.po'),
  'translation loading'=>strpos($core,"load_plugin_textdomain('ua-flipbook'")!==false,
  'reader allows final odd page'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'max=Math.max(1,pdf.numPages)')!==false,
- 'reader keyboard adapts to mobile'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),"page+(window.matchMedia('(max-width:680px)').matches?1:2)")!==false
+ 'reader keyboard adapts to mobile'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),"page+(window.matchMedia('(max-width:680px)').matches?1:2)")!==false,
+ 'Privat Envelope PayBox request'=>strpos($core,"self::API.'/privat/request'")!==false&&strpos($core,'uafb_privat_request')!==false,
+ 'PayBox checkout service lookup'=>strpos($core,"self::API.'/service?")!==false&&strpos($core,'privat_enabled')!==false,
+ 'search index is catalog-scoped'=>strpos($core,"'key'=>'_uafb_catalog_id'")!==false&&strpos($core,"'key'=>'_uafb_path'")!==false,
+ 'symlink path components rejected'=>strpos($core,'function has_symlink_component')!==false&&strpos($core,'$this->has_symlink_component($path)')!==false,
+ 'automatic catalog paths preserved'=>strpos($core,'$folder_json=wp_json_encode')!==false,
+ 'cover selection does not add another document'=>strpos($core,"if($cover&&!in_array($cover,$files,true))")===false
 );
 foreach($checks as $name=>$ok){echo($ok?'[OK] ':'[FAIL] ').$name.PHP_EOL;if(!$ok)exit(1);}
