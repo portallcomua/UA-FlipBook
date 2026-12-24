@@ -30,11 +30,22 @@ jobs:
           cp package/build/pdf.min.js assets/vendor/pdfjs/pdf.min.js
           cp package/build/pdf.worker.min.js assets/vendor/pdfjs/pdf.worker.min.js
           rm -rf package pdfjs-dist-3.11.174.tgz
+      - name: Vendor StPageFlip reader engine
+        run: |
+          mkdir -p assets/vendor/pageflip
+          npm pack page-flip@2.0.7
+          tar -xzf page-flip-2.0.7.tgz
+          cp package/dist/js/page-flip.browser.js assets/vendor/pageflip/page-flip.browser.js
+          cp package/LICENSE assets/vendor/pageflip/LICENSE
+          rm -rf package page-flip-2.0.7.tgz
+          test -s assets/vendor/pageflip/page-flip.browser.js
       - name: Validate production package
         run: |
           test -f vendor/autoload.php
           test -s assets/vendor/pdfjs/pdf.min.js
           test -s assets/vendor/pdfjs/pdf.worker.min.js
+          test -s assets/vendor/pageflip/page-flip.browser.js
+          grep -q 'St.PageFlip' assets/js/flipbook.js
           php -l ua-flipbook.php
           php -l includes/class-uafb-plugin.php
           php -l includes/class-uafb-importer.php
