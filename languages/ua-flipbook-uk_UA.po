@@ -245,3 +245,36 @@ msgstr "Підготовка PDF…"
 
 msgid "Some existing external PDFs could not be imported (%d). Edit the affected catalog and save it again."
 msgstr "Не вдалося імпортувати частину раніше доданих зовнішніх PDF (%d). Відредагуйте відповідний каталог і збережіть його повторно."
+
+msgid "All catalogs"
+msgstr "Усі каталоги"
+
+msgid "Could not render cover."
+msgstr "Не вдалося відобразити обкладинку."
+
+msgid "Could not load PDF cover."
+msgstr "Не вдалося завантажити обкладинку PDF."
+
+msgid "No PDF files are assigned to this catalog."
+msgstr "До цього каталогу не додано PDF-файлів."
+
+msgid "The PDF reader could not be loaded. Open the original PDF instead:"
+msgstr "Не вдалося завантажити переглядач PDF. Відкрийте оригінальний файл:"
+
+msgid "PDF reader"
+msgstr "Переглядач PDF"
+
+msgid "Zoom out"
+msgstr "Зменшити"
+
+msgid "Zoom in"
+msgstr "Збільшити"
+
+msgid "Fullscreen"
+msgstr "На весь екран"
+
+msgid "Previous page"
+msgstr "Попередня сторінка"
+
+msgid "Next page"
+msgstr "Наступна сторінка"
