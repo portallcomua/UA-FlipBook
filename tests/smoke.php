@@ -20,6 +20,7 @@ $checks=array(
  'updater requires installable release asset'=>strpos($core,'$pkg=')!==false&&strpos($core,'zipball_url')===false,
  'Ukrainian translation source'=>is_file(__DIR__.'/../languages/ua-flipbook-uk_UA.po'),
  'translation loading'=>strpos($core,"load_plugin_textdomain('ua-flipbook'")!==false,
+ 'Ukrainian MO compiled for WordPress uk locale'=>strpos(file_get_contents(__DIR__.'/../.github/workflows/build-preview.yml'),'languages/ua-flipbook-uk.mo')!==false,
  'reader allows final odd page'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'max=Math.max(1,pdf.numPages)')!==false,
  'reader keyboard adapts to mobile'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),"page+(window.matchMedia('(max-width:680px)').matches?1:2)")!==false,
  'PayBox Privat purchase URL is supplied by service data'=>strpos($core,'privat_url')!==false&&strpos($core,'privat_enabled')!==false,
