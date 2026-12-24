@@ -29,6 +29,14 @@ $checks=array(
  'automatic catalog paths preserved'=>strpos($core,'$folder_json=wp_json_encode')!==false,
  'cover selection does not add another document'=>strpos($core,'if($cover&&!in_array($cover,$files,true))')===false,
  'PDF previews are lazy-loaded'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'IntersectionObserver')!==false,
+ 'no standalone license submenu'=>strpos($core,"add_submenu_page('ua-flipbook'")===false,
+ 'no standalone license screen'=>strpos($core,'function license_page')===false&&strpos($core,'function save_license')===false,
+ 'PayBox status uses public GET endpoint'=>strpos($core,"self::API.'/status'")!==false&&strpos($core,'wp_remote_get($url')!==false&&strpos($core,'wp_remote_post(self::API')===false,
+ 'PayBox service data comes from Project Manager'=>strpos($core,'function service_data')!==false&&strpos($core,"self::API.'/service'")!==false,
+ 'Free plan counters shown in admin'=>strpos($core,'Catalogs used:')!==false&&strpos($core,'PDFs in this catalog:')!==false,
+ 'Buy PRO link uses Project Manager service'=>strpos($core,"$checkout=")!==false&&strpos($core,"$service=$this->service_data()")!==false,
+ 'site-wide PDF scan includes plugin and theme directories'=>strpos($core,"array('plugins','themes','mu-plugins')")===false,
+ 'internal and external PDF examples shown'=>strpos($core,'Internal folder path example:')!==false&&strpos($core,'External link example:')!==false,
  'PDF.js loader is shared'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'var pdfjsPromise=null')!==false
 );
 foreach($checks as $name=>$ok){echo($ok?'[OK] ':'[FAIL] ').$name.PHP_EOL;if(!$ok)exit(1);}
