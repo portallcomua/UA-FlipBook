@@ -188,3 +188,21 @@ msgstr "Зовнішні посилання на PDF (по одному HTTPS-п
 
 msgid "External PDFs stay on their original server. Only their URLs and catalog settings are saved; files are not copied to WordPress. The remote server must allow browser access (CORS) for page-flip viewing."
 msgstr "Зовнішні PDF залишаються на початковому сервері. Зберігаються лише посилання та налаштування каталогу; файли не копіюються до WordPress. Для перегортання сторінок віддалений сервер має дозволяти доступ із браузера (CORS)."
+
+msgid "You are not allowed to perform this action."
+msgstr "У вас немає дозволу виконувати цю дію."
+
+msgid "Catalog title is required."
+msgstr "Вкажіть назву каталогу."
+
+msgid "Free version allows 2 catalogs."
+msgstr "Безкоштовна версія дозволяє створити 2 каталоги."
+
+msgid "Free version allows up to 10 PDFs per catalog."
+msgstr "Безкоштовна версія дозволяє додати до 10 PDF-файлів у кожен каталог."
+
+msgid "Please select a CSV file to import."
+msgstr "Виберіть CSV-файл для імпорту."
+
+msgid "PDF documents"
+msgstr "PDF-документи"
