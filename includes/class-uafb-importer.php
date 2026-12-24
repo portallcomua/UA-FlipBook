@@ -2,6 +2,41 @@
 if (!defined('ABSPATH')) { exit; }
 
 final class UAFB_Importer {
+    public static function validate_remote_url($url) {
+        $url = trim((string) $url);
+        $parts = wp_parse_url($url);
+        if (!is_array($parts) || strtolower($parts['scheme'] ?? '') !== 'https' || empty($parts['host'])
+            || isset($parts['user']) || isset($parts['pass']) || (isset($parts['port']) && (int) $parts['port'] !== 443)
+            || !empty($parts['fragment'])) {
+            throw new RuntimeException(__('Only direct HTTPS PDF URLs on port 443 are allowed.', 'ua-flipbook'));
+        }
+        $host = strtolower(rtrim((string) $parts['host'], '.'));
+        $path = (string) ($parts['path'] ?? '');
+        if (!$host || strpos($host, '%') !== false || !preg_match('/\.pdf$/i', $path) || filter_var($host, FILTER_VALIDATE_IP)) {
+            throw new RuntimeException(__('Enter a public hostname and a direct URL ending in .pdf.', 'ua-flipbook'));
+        }
+        if (function_exists('wp_http_validate_url') && !wp_http_validate_url($url)) {
+            throw new RuntimeException(__('This external PDF URL is not allowed by WordPress URL safety checks.', 'ua-flipbook'));
+        }
+        $records = @dns_get_record($host, DNS_A | DNS_AAAA);
+        if (!$records) {
+            throw new RuntimeException(__('The external PDF hostname could not be resolved.', 'ua-flipbook'));
+        }
+        $found = false;
+        foreach ($records as $record) {
+            $address = $record['ip'] ?? ($record['ipv6'] ?? '');
+            if (!$address) { continue; }
+            $found = true;
+            if (!filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+                throw new RuntimeException(__('External PDF host resolves to a private or reserved address.', 'ua-flipbook'));
+            }
+        }
+        if (!$found) {
+            throw new RuntimeException(__('External PDF host has no public IP address.', 'ua-flipbook'));
+        }
+        return esc_url_raw($url, array('https'));
+    }
+
     public static function download($url) {
         if (!function_exists('curl_init')) {
             throw new RuntimeException(__('The cURL extension is required to import external PDFs.', 'ua-flipbook'));
