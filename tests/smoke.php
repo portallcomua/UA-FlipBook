@@ -24,6 +24,8 @@ $checks=array(
  'search index is catalog-scoped'=>strpos($core,"'key'=>'_uafb_catalog_id'")!==false&&strpos($core,"'key'=>'_uafb_path'")!==false,
  'symlink path components rejected'=>strpos($core,'function has_symlink_component')!==false&&strpos($core,'$this->has_symlink_component($path)')!==false,
  'automatic catalog paths preserved'=>strpos($core,'$folder_json=wp_json_encode')!==false,
- 'cover selection does not add another document'=>strpos($core,'if($cover&&!in_array($cover,$files,true))')===false
+ 'cover selection does not add another document'=>strpos($core,'if($cover&&!in_array($cover,$files,true))')===false,
+ 'PDF previews are lazy-loaded'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'IntersectionObserver')!==false,
+ 'PDF.js loader is shared'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'var pdfjsPromise=null')!==false
 );
 foreach($checks as $name=>$ok){echo($ok?'[OK] ':'[FAIL] ').$name.PHP_EOL;if(!$ok)exit(1);}
