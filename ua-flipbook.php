@@ -18,6 +18,7 @@ define('UAFB_FILE', __FILE__);
 define('UAFB_PATH', plugin_dir_path(__FILE__));
 define('UAFB_URL', plugin_dir_url(__FILE__));
 define('UAFB_BASENAME', plugin_basename(__FILE__));
+require_once UAFB_PATH . 'includes/class-uafb-importer.php';
 require_once UAFB_PATH . 'includes/class-uafb-plugin.php';
 register_activation_hook(__FILE__, array('UAFB_Plugin', 'activate'));
 register_deactivation_hook(__FILE__, array('UAFB_Plugin', 'deactivate'));
