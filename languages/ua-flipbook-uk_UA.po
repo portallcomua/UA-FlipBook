@@ -200,3 +200,18 @@ msgstr "Виберіть CSV-файл для імпорту."
 
 msgid "PDF documents"
 msgstr "PDF-документи"
+
+msgid "Loading PDF page…"
+msgstr "Завантаження сторінки PDF…"
+
+msgid "Select a PDF file to preview its cover."
+msgstr "Виберіть PDF-файл для попереднього перегляду обкладинки."
+
+msgid "Page"
+msgstr "Сторінка"
+
+msgid "Could not preview this PDF page."
+msgstr "Не вдалося переглянути цю сторінку PDF."
+
+msgid "Preview cover"
+msgstr "Переглянути обкладинку"
