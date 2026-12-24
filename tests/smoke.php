@@ -10,7 +10,7 @@ $checks=array(
  'CSV import and export'=>strpos($core,'function export_csv')!==false&&strpos($core,'function import_csv')!==false,
  'path traversal guard'=>strpos($core,"strpos(\$path,'..')")!==false,
  'external PDF URL validation'=>is_file(__DIR__.'/../includes/class-uafb-importer.php') && strpos(file_get_contents(__DIR__.'/../includes/class-uafb-importer.php'),'function validate_remote_url')!==false && strpos(file_get_contents(__DIR__.'/../includes/class-uafb-importer.php'),'FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE')!==false,
- 'external PDFs are not downloaded on save'=>strpos($core,'UAFB_Importer::validate_remote_url($external_url)')!==false&&strpos($core,'UAFB_Importer::download($external_url)')===false,
+ 'external PDFs are imported on save'=>strpos($core,'UAFB_Importer::download($external_url)')!==false,
  'external PDFs remain editable'=>strpos($core,'$external_selected=array_values(array_filter($selected')!==false,
  'external PDFs indexed without server-side download'=>strpos($core,'$localPath=empty($d[\'external\'])?$this->resolve($d[\'path\']):false')!==false,
  'no embedded Freemius SDK'=>strpos($core,'FS_Plugin')===false&&strpos($core,'Freemius\\')===false,
@@ -21,8 +21,8 @@ $checks=array(
  'Ukrainian translation source'=>is_file(__DIR__.'/../languages/ua-flipbook-uk_UA.po'),
  'translation loading'=>strpos($core,"load_plugin_textdomain('ua-flipbook'")!==false,
  'Ukrainian MO compiled for WordPress uk locale'=>strpos(file_get_contents(__DIR__.'/../.github/workflows/build-preview.yml'),'languages/ua-flipbook-uk.mo')!==false,
- 'reader allows final odd page'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'max=Math.max(1,pdf.numPages)')!==false,
- 'reader keyboard adapts to mobile'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),"page+(window.matchMedia('(max-width:680px)').matches?1:2)")!==false,
+ 'reader uses StPageFlip page turning'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'flip.flipNext')!==false&&strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'new PageFlip')!==false,
+
  'PayBox Privat purchase URL is supplied by service data'=>strpos($core,'privat_url')!==false&&strpos($core,'privat_enabled')!==false,
  'PayBox checkout service lookup'=>strpos($core,"self::API.'/service'")!==false&&strpos($core,'privat_enabled')!==false,
  'search index is catalog-scoped'=>strpos($core,"'key'=>'_uafb_catalog_id'")!==false&&strpos($core,"'key'=>'_uafb_path'")!==false,
@@ -45,6 +45,7 @@ $checks=array(
  'external PDF custom titles map to imported files'=>strpos($core,'$titles[$local]=$custom')!==false,
  'catalog cards open reader across whole block'=>strpos($core,'role=\"button\" tabindex=\"0\"')!==false&&strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'card.addEventListener(\'click\'')!==false,
  'separate direct PDF link removed'=>strpos($core,'uafb-pdf-direct')===false,
- 'PDF.js loader is shared'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'var pdfjsPromise=null')!==false
+ 'PDF.js and PageFlip runtime URLs are configured'=>strpos($core,'UAFB_PAGEFLIP_URL')!==false&&strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'UAFB_PAGEFLIP_URL')!==false,
+ 'cover previews are lazy-loaded'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'IntersectionObserver')!==false
 );
 foreach($checks as $name=>$ok){echo($ok?'[OK] ':'[FAIL] ').$name.PHP_EOL;if(!$ok)exit(1);}
