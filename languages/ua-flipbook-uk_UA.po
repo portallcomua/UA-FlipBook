@@ -221,3 +221,21 @@ msgstr "Завантажити PDF-файли"
 
 msgid "Please select at least one PDF file."
 msgstr "Виберіть хоча б один PDF-файл."
+
+msgid "Import external PDF links (one HTTPS URL per line)"
+msgstr "Імпорт зовнішніх PDF-посилань (одне HTTPS-посилання в рядку)"
+
+msgid "External PDFs are downloaded securely into this WordPress site when you save the catalog. This avoids remote-server CORS errors and allows previews and page flipping."
+msgstr "Під час збереження каталогу зовнішні PDF безпечно завантажуються на цей WordPress-сайт. Це усуває помилки CORS віддаленого сервера та забезпечує попередній перегляд і перегортання сторінок."
+
+msgid "PDF title —"
+msgstr "Назва PDF —"
+
+msgid "Custom PDF title"
+msgstr "Власна назва PDF"
+
+msgid "Save catalog first to import this external PDF. After saving, open the catalog again to preview its cover."
+msgstr "Спочатку збережіть каталог, щоб імпортувати цей зовнішній PDF. Після збереження відкрийте каталог повторно для перегляду обкладинки."
+
+msgid "Open %s"
+msgstr "Відкрити %s"
