@@ -92,3 +92,33 @@ msgid "PRO status is checked through UA Project Manager / PayBox. No Freemius SD
 msgstr "Статус PRO перевіряється через UA Project Manager / PayBox. Freemius SDK не використовується."
 msgid "PDF catalog manager and reader."
 msgstr "Менеджер PDF-каталогів і переглядач документів."
+
+msgid "Pay with Privat Envelope"
+msgstr "Оплата через Приват Конверт"
+
+msgid "Website domain"
+msgstr "Домен сайту"
+
+msgid "Purchase email"
+msgstr "Email для покупки"
+
+msgid "Confirmation: Crimea is Ukraine (enter Ukraine)"
+msgstr "Підтвердження: Крим — це Україна (введіть «Україна»)"
+
+msgid "Prepare Privat payment"
+msgstr "Підготувати оплату через Приват"
+
+msgid "Payee"
+msgstr "Отримувач"
+
+msgid "Payment details"
+msgstr "Реквізити оплати"
+
+msgid "Payment comment"
+msgstr "Коментар до платежу"
+
+msgid "Open Privat Envelope"
+msgstr "Відкрити Приват Конверт"
+
+msgid "Privat payment request failed."
+msgstr "Не вдалося створити запит на оплату через Приват."
