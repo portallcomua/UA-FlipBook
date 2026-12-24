@@ -6,7 +6,7 @@ final class UAFB_Plugin {
  public static function instance(){if(!self::$instance){self::$instance=new self();}return self::$instance;}
  private function __construct(){
   global $wpdb;$this->table=$wpdb->prefix.'uafb_catalogs';
-  add_action('init',array($this,'register_document_type'));add_action('admin_menu',array($this,'admin_menu'));
+  add_action('init',array($this,'load_textdomain'),1);add_action('init',array($this,'register_document_type'));add_action('admin_menu',array($this,'admin_menu'));
   add_action('admin_enqueue_scripts',array($this,'admin_assets'));add_action('wp_enqueue_scripts',array($this,'front_assets'));
   add_shortcode('ua_flipbook',array($this,'shortcode'));add_shortcode('ua_flipbook_catalog',array($this,'shortcode'));
   foreach(array('save_catalog','delete_catalog','auto_catalogs','export_csv','import_csv','save_license') as $action){add_action('admin_post_uafb_'.$action,array($this,$action));}
@@ -18,6 +18,7 @@ final class UAFB_Plugin {
   update_option('uafb_db_version','1.0.0');$plugin=self::instance();$plugin->register_document_type();flush_rewrite_rules();
  }
  public static function deactivate(){flush_rewrite_rules();}
+ public function load_textdomain(){load_plugin_textdomain('ua-flipbook',false,dirname(plugin_basename(UAFB_FILE)).'/languages');}
  public function register_document_type(){register_post_type('uafb_document',array('labels'=>array('name'=>__('FlipBook documents','ua-flipbook'),'singular_name'=>__('FlipBook document','ua-flipbook')),'public'=>true,'show_ui'=>false,'show_in_rest'=>true,'has_archive'=>true,'rewrite'=>array('slug'=>'flipbook-document'),'supports'=>array('title','editor','excerpt')));}
  public function admin_menu(){add_menu_page('UA FlipBook','UA FlipBook','manage_options','ua-flipbook',array($this,'admin_page'),'dashicons-book-alt',58);add_submenu_page('ua-flipbook','License / PRO','License / PRO','manage_options','ua-flipbook-license',array($this,'license_page'));}
  public function admin_assets($hook){if(strpos((string)$hook,'ua-flipbook')===false)return;wp_enqueue_style('uafb-admin',UAFB_URL.'assets/css/admin.css',array(),UAFB_VERSION);wp_enqueue_script('uafb-admin',UAFB_URL.'assets/js/admin.js',array('jquery'),UAFB_VERSION,true);wp_localize_script('uafb-admin','UAFBAdmin',array('confirmDelete'=>__('Delete this catalog? Original PDF files will remain on the server.','ua-flipbook')));}
