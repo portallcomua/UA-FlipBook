@@ -30,8 +30,7 @@ jQuery(function($){
   }
   function selectedUrl(){var option=select.options[select.selectedIndex];return option&&option.dataset.pdfUrl?option.dataset.pdfUrl:(select.querySelector('option[data-pdf-url]')||{}).dataset?.pdfUrl||'';}
   async function preview(){
-   var current=++token,pending=document.querySelector('[data-external-urls]'),requested=Math.max(1,parseInt(pageInput.value||'1',10)||1);
-   if(pending&&pending.value.trim()){status.textContent=status.dataset.importLabel||'Save catalog first to import this external PDF.';canvas.width=canvas.height=0;return;}
+   var current=++token,requested=Math.max(1,parseInt(pageInput.value||'1',10)||1);
    var url=selectedUrl();
    if(!url){status.textContent=status.dataset.selectLabel||'Select a PDF file.';canvas.width=canvas.height=0;return;}
    try{if(new URL(url,window.location.href).origin!==window.location.origin){status.textContent=status.dataset.importLabel||'Save catalog first to import this external PDF.';canvas.width=canvas.height=0;return;}}catch(e){status.textContent=status.dataset.importLabel||'Save catalog first to import this external PDF.';return;}
