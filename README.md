@@ -10,7 +10,10 @@ Development branch: feature/wordpress-flipbook-v1
 - Select individual PDF files and combine several folders/files into one catalog.
 - One-click catalog creation from folders containing PDFs.
 - Editable catalog title/description and per-document display titles.
-- Import remote PDFs from HTTPS URLs with DNS/IP validation, redirect blocking and a 50 MB limit.
+- Use remote HTTPS PDF URLs without copying files to WordPress; catalog creation and editing store only the URL.
+- Mix local and remote PDFs in the same catalog; remote files remain on their original host.
+- Validate external PDF URLs and reject private/reserved hosts. Remote flipbook viewing requires the source server to allow browser CORS access; direct PDF links remain available.
+- External PDFs are indexed by title and catalog metadata; full-text extraction is available for local PDFs only.
 - Select a PDF cover and preview page.
 - 2–6 columns and Cards, Magazine or List layouts.
 - Responsive PDF reader with page navigation, keyboard arrows, touch swipe, zoom, fullscreen and direct download.
