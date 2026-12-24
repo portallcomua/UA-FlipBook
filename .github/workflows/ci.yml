@@ -23,6 +23,8 @@ jobs:
         run: composer validate --no-check-publish
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist
+      - name: JavaScript syntax
+        run: node --check assets/js/flipbook.js && node --check assets/js/admin.js
       - name: Smoke checks
         run: php tests/smoke.php
       - name: Validate Ukrainian translation
