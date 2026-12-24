@@ -41,6 +41,10 @@ $checks=array(
  'internal and external PDF examples shown'=>strpos($core,'Internal folder path example:')!==false&&strpos($core,'External link example:')!==false,
  'admin cover preview is available'=>strpos($core,'data-cover-canvas')!==false&&strpos($core,'data-cover-prev')!==false&&strpos(file_get_contents(__DIR__.'/../assets/js/admin.js'),'lib.getDocument')!==false,
  'admin supports multi-PDF upload'=>strpos($core,'function upload_pdfs')!==false&&strpos($core,'media_handle_upload')!==false,
+ 'external PDFs are imported to same-origin storage'=>strpos($core,'UAFB_Importer::download($external_url)')!==false,
+ 'external PDF custom titles map to imported files'=>strpos($core,'$titles[$local]=$custom')!==false,
+ 'catalog cards open reader across whole block'=>strpos($core,'role=\"button\" tabindex=\"0\"')!==false&&strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'card.addEventListener(\'click\'')!==false,
+ 'separate direct PDF link removed'=>strpos($core,'uafb-pdf-direct')===false,
  'PDF.js loader is shared'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'var pdfjsPromise=null')!==false
 );
 foreach($checks as $name=>$ok){echo($ok?'[OK] ':'[FAIL] ').$name.PHP_EOL;if(!$ok)exit(1);}
