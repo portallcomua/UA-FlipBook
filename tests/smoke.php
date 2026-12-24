@@ -10,6 +10,14 @@ $checks=array(
  'CSV import and export'=>strpos($core,'function export_csv')!==false&&strpos($core,'function import_csv')!==false,
  'path traversal guard'=>strpos($core,"strpos(\$path,'..')")!==false,
  'external PDF importer'=>is_file(__DIR__.'/../includes/class-uafb-importer.php') && strpos(file_get_contents(__DIR__.'/../includes/class-uafb-importer.php'),'CURLOPT_FOLLOWLOCATION => false')!==false,
- 'no embedded Freemius SDK'=>strpos($core,'FS_Plugin')===false&&strpos($core,'Freemius\\')===false
+ 'no embedded Freemius SDK'=>strpos($core,'FS_Plugin')===false&&strpos($core,'Freemius\\')===false,
+ 'PayBox uses real status endpoint'=>strpos($core,"self::API.'/status'")!==false&&strpos($core,"self::API.'/license/status'")===false,
+ 'PayBox service slug'=>strpos($core,"const SERVICE='ua-flipbook'")!==false,
+ 'uploads and subdirectory-safe PDF URLs'=>strpos($core,'function file_url($path)')!==false&&strpos($core,'wp_upload_dir()')!==false&&strpos($core,'site_url(')!==false,
+ 'updater requires installable release asset'=>strpos($core,"$pkg='';foreach(($d['assets']??array()) as $a)")!==false,
+ 'Ukrainian translation source'=>is_file(__DIR__.'/../languages/ua-flipbook-uk_UA.po'),
+ 'translation loading'=>strpos($core,"load_plugin_textdomain('ua-flipbook'")!==false,
+ 'reader allows final odd page'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'max=Math.max(1,pdf.numPages)')!==false,
+ 'reader keyboard adapts to mobile'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),"page+(window.matchMedia('(max-width:680px)').matches?1:2)")!==false
 );
 foreach($checks as $name=>$ok){echo($ok?'[OK] ':'[FAIL] ').$name.PHP_EOL;if(!$ok)exit(1);}
