@@ -11,15 +11,16 @@ Development branch: feature/wordpress-flipbook-v1
 - Interactive PDF cover preview with page selection while editing a catalog.
 - One-click catalog creation from folders containing PDFs.
 - Editable catalog title/description and per-document display titles.
-- Import external HTTPS PDFs into the local WordPress uploads directory when saving a catalog, following the Joomla component's behavior. Redirects are validated and limited; private/reserved hosts and non-PDF responses are rejected.
-- Previously saved external URLs are migrated to local storage automatically after updating the plugin, avoiding browser CORS failures.
-- Imported external PDFs and local PDFs use the same cover preview, page-flip reader, download and text-indexing pipeline.
+- Add external HTTPS PDF URLs one per line, including large lists (for example, 300 books); custom titles can be entered for each URL.
+- External PDFs stay on their original servers. A signed same-origin proxy handles reader requests and HTTP byte ranges, so the remote host does not need browser CORS headers.
+- External PDF files are fetched only into temporary system files for text extraction; temporary files are removed after processing and are never copied into WordPress uploads or the Media Library.
+- External PDF full-text indexing is queued through WP-Cron and publishes extracted text in the public `uafb_document` post type for WordPress search and search-engine discovery. Text-based PDFs are supported; image-only scans need OCR, which is not included.
 - Select a PDF cover and preview page.
 - 2–6 columns and Cards, Magazine or List layouts.
 - Responsive PDF reader with page navigation, keyboard arrows, touch swipe, zoom, fullscreen and direct download.
 - Save last reading page in the visitor's browser.
 - CSV catalog import and export.
-- WordPress public document post type for native search and Google discovery; PDF text is extracted using the bundled PDF parser when available.
+- WordPress public document post type for native search and search-engine discovery; text is extracted from local and remote PDFs using the bundled PDF parser.
 - Free/PRO status and domain whitelist check through the UA Project Manager / PayBox public `/upb/v1/status` endpoint; no separate license settings screen.
 - Admin plan summary with catalog usage, remaining Free quota and a purchase link loaded from the configured UA Project Manager service.
 - PayBox-hosted checkout link plus Privat Envelope request flow (identity/domain, optional Crimea confirmation, payment instructions and activation request). No Freemius SDK is embedded.
