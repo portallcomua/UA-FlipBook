@@ -1,0 +1,280 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: UA FlipBook 1.0.0\n"
+"Language: uk_UA\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "FlipBook documents"
+msgstr "Документи фліпбука"
+msgid "FlipBook document"
+msgstr "Документ фліпбука"
+msgid "License and PRO"
+msgstr "Ліцензія та PRO"
+msgid "Create PDF catalogs, scan folders on the server and publish a responsive page-turn reader."
+msgstr "Створюйте PDF-каталоги, скануйте папки на сервері та публікуйте адаптивний переглядач із перегортанням сторінок."
+msgid "Delete this catalog? Original PDF files will remain on the server."
+msgstr "Видалити цей каталог? Оригінальні PDF-файли залишаться на сервері."
+msgid "Create catalogs automatically"
+msgstr "Автоматично створити каталоги"
+msgid "Export CSV"
+msgstr "Експорт CSV"
+msgid "Import CSV"
+msgstr "Імпорт CSV"
+msgid "Edit catalog"
+msgstr "Редагувати каталог"
+msgid "New catalog"
+msgstr "Новий каталог"
+msgid "Title"
+msgstr "Назва"
+msgid "Description"
+msgstr "Опис"
+msgid "Folders to scan (one relative path per line)"
+msgstr "Папки для сканування (відносний шлях до кожної з нового рядка)"
+msgid "Select PDF files"
+msgstr "Виберіть PDF-файли"
+msgid "Filter files"
+msgstr "Фільтр файлів"
+msgid "Custom title"
+msgstr "Власна назва"
+msgid "Cover PDF"
+msgstr "PDF для обкладинки"
+msgid "First PDF"
+msgstr "Перший PDF"
+msgid "Cover preview page"
+msgstr "Сторінка для обкладинки"
+msgid "Columns"
+msgstr "Колонки"
+msgid "Layout"
+msgstr "Макет"
+msgid "Published"
+msgstr "Опубліковано"
+msgid "Save catalog"
+msgstr "Зберегти каталог"
+msgid "Catalogs"
+msgstr "Каталоги"
+msgid "Draft"
+msgstr "Чернетка"
+msgid "Edit"
+msgstr "Редагувати"
+msgid "Delete"
+msgstr "Видалити"
+msgid "Use [ua_flipbook] to show all published catalogs. Deleting a catalog never removes original PDF files."
+msgstr "Використовуйте [ua_flipbook], щоб показати всі опубліковані каталоги. Видалення каталогу ніколи не видаляє оригінальні PDF-файли."
+msgid "Free version allows 2 catalogs."
+msgstr "Безкоштовна версія дозволяє створити 2 каталоги."
+msgid "Free version allows up to 10 PDFs per catalog."
+msgstr "Безкоштовна версія дозволяє додати до 10 PDF-файлів у кожен каталог."
+msgid "Import external PDFs (one final HTTPS file URL per line)"
+msgstr "Імпорт зовнішніх PDF (по одному кінцевому HTTPS-посиланню в рядку)"
+
+msgid "Files are downloaded to the local uploads folder. Private-network hosts and redirects are blocked."
+msgstr "Файли завантажуються в локальну папку uploads. Доступ до приватних мереж і перенаправлення заблоковано."
+
+msgid "Open PDF"
+msgstr "Відкрити PDF"
+msgid "Download PDF"
+msgstr "Завантажити PDF"
+msgid "PRO active"
+msgstr "PRO активовано"
+msgid "Free version"
+msgstr "Безкоштовна версія"
+msgid "Account email"
+msgstr "Електронна пошта облікового запису"
+msgid "Legacy license key (optional)"
+msgstr "Старий ключ ліцензії (необов’язково)"
+msgid "Save and verify"
+msgstr "Зберегти та перевірити"
+msgid "Get PRO"
+msgstr "Отримати PRO"
+msgid "PRO status is checked through UA Project Manager / PayBox. No Freemius SDK is used."
+msgstr "Статус PRO перевіряється через UA Project Manager / PayBox. Freemius SDK не використовується."
+msgid "PDF catalog manager and reader."
+msgstr "Менеджер PDF-каталогів і переглядач документів."
+
+msgid "Pay with Privat Envelope"
+msgstr "Оплата через Приват Конверт"
+
+msgid "Website domain"
+msgstr "Домен сайту"
+
+msgid "Purchase email"
+msgstr "Email для покупки"
+
+msgid "Confirmation: Crimea is Ukraine (enter Ukraine)"
+msgstr "Підтвердження: Крим — це Україна (введіть «Україна»)"
+
+msgid "Prepare Privat payment"
+msgstr "Підготувати оплату через Приват"
+
+msgid "Payee"
+msgstr "Отримувач"
+
+msgid "Payment details"
+msgstr "Реквізити оплати"
+
+msgid "Payment comment"
+msgstr "Коментар до платежу"
+
+msgid "Open Privat Envelope"
+msgstr "Відкрити Приват Конверт"
+
+msgid "Privat payment request failed."
+msgstr "Не вдалося створити запит на оплату через Приват."
+
+msgid "Manage PDF catalogs and responsive page-turn books."
+msgstr "Керуйте PDF-каталогами та адаптивним переглядачем із перегортанням сторінок."
+
+msgid "Free version limit: 2 catalogs."
+msgstr "Обмеження безкоштовної версії: 2 каталоги."
+
+msgid "License / PRO"
+msgstr "Ліцензія / PRO"
+
+msgid "Cards"
+msgstr "Картки"
+
+msgid "Magazine"
+msgstr "Журнальний"
+
+msgid "List"
+msgstr "Список"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Далі"
+
+msgid "pages"
+msgstr "сторінок"
+
+msgid "Could not display this PDF. Download the original file instead."
+msgstr "Не вдалося відобразити цей PDF. Завантажте оригінальний файл."
+
+msgid "Free plan: up to 2 catalogs and 10 PDFs per catalog."
+msgstr "Безкоштовний тариф: до 2 каталогів і до 10 PDF у кожному."
+
+msgid "Catalogs used: %1$d / 2. Remaining: %2$d."
+msgstr "Каталогів використано: %1$d / 2. Залишилося: %2$d."
+
+msgid "PDFs in this catalog: %1$d / 10. Remaining: %2$d."
+msgstr "PDF у цьому каталозі: %1$d / 10. Залишилося: %2$d."
+
+msgid "PRO is active — unlimited catalogs and PDFs."
+msgstr "PRO активовано — кількість каталогів і PDF не обмежена."
+
+msgid "Buy PRO"
+msgstr "Придбати PRO"
+
+msgid "Payment link is not configured in UA Project Manager."
+msgstr "Посилання для придбання не налаштоване в UA Project Manager."
+
+msgid "Internal folder path example: wp-content/uploads/catalogs (relative to the WordPress root, without https:// or a leading slash)."
+msgstr "Приклад внутрішнього шляху до папки: wp-content/uploads/catalogs (відносно кореня WordPress, без https:// і без початкового слеша)."
+
+msgid "External link example: https://example.com/catalog.pdf"
+msgstr "Приклад зовнішнього посилання: https://example.com/catalog.pdf"
+
+msgid "For an individual local PDF, select it in the list below."
+msgstr "Щоб додати окремий локальний PDF, виберіть його зі списку нижче."
+
+msgid "UA FlipBook"
+msgstr "UA FlipBook"
+
+msgid "External PDF links (one HTTPS URL per line)"
+msgstr "Зовнішні посилання на PDF (по одному HTTPS-посиланню в рядку)"
+
+msgid "External PDFs remain on their original servers. WordPress uses a secure temporary proxy for reading and indexing; PDF files are not stored in your Media Library."
+msgstr "Зовнішні PDF залишаються на початкових серверах. WordPress використовує захищений тимчасовий проксі для перегляду й індексації; PDF-файли не зберігаються в медіатеці сайту."
+
+msgid "You are not allowed to perform this action."
+msgstr "У вас немає дозволу виконувати цю дію."
+
+msgid "Catalog title is required."
+msgstr "Вкажіть назву каталогу."
+
+msgid "Please select a CSV file to import."
+msgstr "Виберіть CSV-файл для імпорту."
+
+msgid "PDF documents"
+msgstr "PDF-документи"
+
+msgid "Loading PDF page…"
+msgstr "Завантаження сторінки PDF…"
+
+msgid "Select a PDF file to preview its cover."
+msgstr "Виберіть PDF-файл для попереднього перегляду обкладинки."
+
+msgid "Page"
+msgstr "Сторінка"
+
+msgid "Could not preview this PDF page."
+msgstr "Не вдалося переглянути цю сторінку PDF."
+
+msgid "Preview cover"
+msgstr "Переглянути обкладинку"
+
+msgid "Upload PDF files"
+msgstr "Завантажити PDF-файли"
+
+msgid "Please select at least one PDF file."
+msgstr "Виберіть хоча б один PDF-файл."
+
+msgid "PDF title —"
+msgstr "Назва PDF —"
+
+msgid "Custom PDF title"
+msgstr "Власна назва PDF"
+
+msgid "Save the catalog first, then reopen it to preview the external PDF."
+msgstr "Спочатку збережіть каталог, а потім відкрийте його повторно, щоб переглянути зовнішній PDF."
+
+msgid "Open %s"
+msgstr "Відкрити %s"
+
+msgid "Preparing PDF…"
+msgstr "Підготовка PDF…"
+
+msgid "Some existing external PDFs could not be imported (%d). Edit the affected catalog and save it again."
+msgstr "Не вдалося імпортувати частину раніше доданих зовнішніх PDF (%d). Відредагуйте відповідний каталог і збережіть його повторно."
+
+msgid "All catalogs"
+msgstr "Усі каталоги"
+
+msgid "Could not render cover."
+msgstr "Не вдалося відобразити обкладинку."
+
+msgid "Could not load PDF cover."
+msgstr "Не вдалося завантажити обкладинку PDF."
+
+msgid "No PDF files are assigned to this catalog."
+msgstr "До цього каталогу не додано PDF-файлів."
+
+msgid "The PDF reader could not be loaded. Open the original PDF instead:"
+msgstr "Не вдалося завантажити переглядач PDF. Відкрийте оригінальний файл:"
+
+msgid "PDF reader"
+msgstr "Переглядач PDF"
+
+msgid "Zoom out"
+msgstr "Зменшити"
+
+msgid "Zoom in"
+msgstr "Збільшити"
+
+msgid "Fullscreen"
+msgstr "На весь екран"
+
+msgid "Previous page"
+msgstr "Попередня сторінка"
+
+msgid "Next page"
+msgstr "Наступна сторінка"
+
+msgid "Could not display this PDF."
+msgstr "Не вдалося відобразити цей PDF."
+
+msgid "Close"
+msgstr "Закрити"

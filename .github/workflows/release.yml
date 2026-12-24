@@ -1,0 +1,78 @@
+name: Build WordPress plugin release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, for example 1.0.0"
+        required: true
+        type: string
+      create_release:
+        description: "Publish a GitHub Release after building"
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate release version
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Version must use MAJOR.MINOR.PATCH format."
+            exit 1
+          fi
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer
+      - name: Install PHP dependencies
+        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+      - name: Compile Ukrainian translation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext
+          msgfmt --check languages/ua-flipbook-uk_UA.po -o languages/ua-flipbook-uk_UA.mo
+          msgfmt --check languages/ua-flipbook-uk_UA.po -o languages/ua-flipbook-uk.mo
+      - name: Vendor PDF.js locally
+        run: |
+          mkdir -p assets/vendor/pdfjs
+          npm pack pdfjs-dist@3.11.174
+          tar -xzf pdfjs-dist-3.11.174.tgz
+          cp package/build/pdf.min.js assets/vendor/pdfjs/pdf.min.js
+          cp package/build/pdf.worker.min.js assets/vendor/pdfjs/pdf.worker.min.js
+          rm -rf package pdfjs-dist-3.11.174.tgz
+      - name: Vendor StPageFlip reader engine
+        run: |
+          mkdir -p assets/vendor/pageflip
+          npm pack page-flip@2.0.7
+          tar -xzf page-flip-2.0.7.tgz
+          cp package/dist/js/page-flip.browser.js assets/vendor/pageflip/page-flip.browser.js
+          cp package/LICENSE assets/vendor/pageflip/LICENSE
+          rm -rf package page-flip-2.0.7.tgz
+          test -s assets/vendor/pageflip/page-flip.browser.js
+      - name: Prepare installable ZIP
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          mkdir -p build/ua-flipbook
+          rsync -a --exclude='.git' --exclude='.github' --exclude='tests' --exclude='build' ./ build/ua-flipbook/
+          sed -i "s/Version: 1.0.2/Version: ${RELEASE_VERSION}/" build/ua-flipbook/ua-flipbook.php
+          sed -i "s/define('UAFB_VERSION', '1.0.2')/define('UAFB_VERSION', '${RELEASE_VERSION}')/" build/ua-flipbook/ua-flipbook.php
+          cd build && zip -qr ua-flipbook.zip ua-flipbook
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ua-flipbook
+          path: build/ua-flipbook.zip
+      - name: Publish GitHub Release
+        if: inputs.create_release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ inputs.version }}
+          name: UA FlipBook v${{ inputs.version }}
+          files: build/ua-flipbook.zip
+          generate_release_notes: true

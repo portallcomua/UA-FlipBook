@@ -1,0 +1,35 @@
+name: WordPress plugin checks
+on:
+  push:
+    branches: ["main", "feature/**"]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["7.4", "8.1", "8.2", "8.3"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer
+      - name: PHP syntax
+        run: find . -path './vendor' -prune -o -name '*.php' -type f -print0 | xargs -0 -n1 php -l
+      - name: Composer validation
+        run: composer validate --no-check-publish
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist
+      - name: JavaScript syntax
+        run: node --check assets/js/flipbook.js && node --check assets/js/admin.js
+      - name: Smoke checks
+        run: php tests/smoke.php
+      - name: Validate Ukrainian translation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext
+          msgfmt --check languages/ua-flipbook-uk_UA.po -o /tmp/ua-flipbook-uk_UA.mo
+          msgfmt --check languages/ua-flipbook-uk_UA.po -o /tmp/ua-flipbook-uk.mo
