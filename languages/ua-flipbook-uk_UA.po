@@ -122,3 +122,9 @@ msgstr "Відкрити Приват Конверт"
 
 msgid "Privat payment request failed."
 msgstr "Не вдалося створити запит на оплату через Приват."
+
+msgid "Manage PDF catalogs and responsive page-turn books."
+msgstr "Керуйте PDF-каталогами та адаптивним переглядачем із перегортанням сторінок."
+
+msgid "Free version limit: 2 catalogs."
+msgstr "Обмеження безкоштовної версії: 2 каталоги."
