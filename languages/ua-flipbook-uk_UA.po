@@ -195,12 +195,6 @@ msgstr "У вас немає дозволу виконувати цю дію."
 msgid "Catalog title is required."
 msgstr "Вкажіть назву каталогу."
 
-msgid "Free version allows 2 catalogs."
-msgstr "Безкоштовна версія дозволяє створити 2 каталоги."
-
-msgid "Free version allows up to 10 PDFs per catalog."
-msgstr "Безкоштовна версія дозволяє додати до 10 PDF-файлів у кожен каталог."
-
 msgid "Please select a CSV file to import."
 msgstr "Виберіть CSV-файл для імпорту."
 
