@@ -37,6 +37,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y gettext
           msgfmt --check languages/ua-flipbook-uk_UA.po -o languages/ua-flipbook-uk_UA.mo
+          msgfmt --check languages/ua-flipbook-uk_UA.po -o languages/ua-flipbook-uk.mo
       - name: Vendor PDF.js locally
         run: |
           mkdir -p assets/vendor/pdfjs
@@ -45,6 +46,15 @@ jobs:
           cp package/build/pdf.min.js assets/vendor/pdfjs/pdf.min.js
           cp package/build/pdf.worker.min.js assets/vendor/pdfjs/pdf.worker.min.js
           rm -rf package pdfjs-dist-3.11.174.tgz
+      - name: Vendor StPageFlip reader engine
+        run: |
+          mkdir -p assets/vendor/pageflip
+          npm pack page-flip@2.0.7
+          tar -xzf page-flip-2.0.7.tgz
+          cp package/dist/js/page-flip.browser.js assets/vendor/pageflip/page-flip.browser.js
+          cp package/LICENSE assets/vendor/pageflip/LICENSE
+          rm -rf package page-flip-2.0.7.tgz
+          test -s assets/vendor/pageflip/page-flip.browser.js
       - name: Prepare installable ZIP
         env:
           RELEASE_VERSION: ${{ inputs.version }}
