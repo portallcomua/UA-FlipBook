@@ -30,15 +30,15 @@ Features:
 
 Free version: up to 2 catalogs and 10 PDFs per catalog. PRO removes these limits.
 
-The PayBox service slug is `ua-flipbook`. Configure the matching service and project in UA Project Manager to enable PRO checkout, Privat Envelope payments, domain whitelist activation and footer advertising.
+The PayBox service slug is <code>ua-flipbook</code>. Configure the matching service and project in UA Project Manager to enable PRO checkout, Privat Envelope payments, domain whitelist activation and footer advertising.
 
 == Installation ==
 
-1. Upload the `ua-flipbook` folder to `/wp-content/plugins/` or install the ZIP through Plugins → Add New → Upload Plugin.
+1. Upload the <code>ua-flipbook</code> folder to `/wp-content/plugins/` or install the ZIP through Plugins → Add New → Upload Plugin.
 2. Activate UA FlipBook.
 3. Open UA FlipBook in the WordPress admin menu.
 4. Create a catalog, choose folders or PDF files, and save.
-5. Add `[ua_flipbook]` to a page. Use `[ua_flipbook id="3"]` to display one catalog.
+5. Add <code>[ua_flipbook]</code> to a page. Use <code>[ua_flipbook id="3"]</code> to display one catalog.
 
 == Frequently Asked Questions ==
 
@@ -56,12 +56,12 @@ No. Checkout, license status and domain whitelist checks are handled by UA Proje
 
 = How do updates work? =
 
-The plugin checks GitHub Releases through the standard WordPress plugin update mechanism. A published release must include the installable `ua-flipbook.zip` asset.
+The plugin checks GitHub Releases through the standard WordPress plugin update mechanism. A published release must include the installable <code>ua-flipbook.zip</code> asset.
 
 = What external services are used? =
 
 * UA Project Manager / PayBox at uaserver.pp.ua: checks the service status using the site domain and, if supplied, the purchaser email or legacy license key; retrieves checkout configuration; and handles Privat Envelope payment requests. A Privat request sends the purchaser identity, optional email and the required confirmation response to PayBox.
-* UA Project Manager advertising endpoint at uaserver.pp.ua: retrieves the optional footer advertisement for the `ua-flipbook` project.
+* UA Project Manager advertising endpoint at uaserver.pp.ua: retrieves the optional footer advertisement for the <code>ua-flipbook</code> project.
 * GitHub API: checks the public UA-FlipBook repository for the latest release and update package.
 * When an administrator imports an external PDF, the plugin downloads the administrator-provided HTTPS URL to the site's uploads directory.
 
