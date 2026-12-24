@@ -36,6 +36,7 @@ $checks=array(
  'Free plan counters shown in admin'=>strpos($core,'Catalogs used:')!==false&&strpos($core,'PDFs in this catalog:')!==false,
  'Buy PRO link uses Project Manager service'=>strpos($core,'$checkout=')!==false&&strpos($core,'$service=$this->service_data()')!==false,
  'site-wide PDF scan includes plugin and theme directories'=>strpos($core,"array('plugins','themes','mu-plugins')")===false,
+ 'root folder scan uses the same safe site-wide PDF index'=>strpos($core,"if($folder==='.'){$rootFiles=$this->all_pdfs($limit)")!==false,
  'internal and external PDF examples shown'=>strpos($core,'Internal folder path example:')!==false&&strpos($core,'External link example:')!==false,
  'PDF.js loader is shared'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'var pdfjsPromise=null')!==false
 );
