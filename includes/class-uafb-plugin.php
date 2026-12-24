@@ -31,7 +31,7 @@ final class UAFB_Plugin {
  private function resolve($path){$path=$this->clean_path($path);if($path===''||$this->has_symlink_component($path)||strtolower(pathinfo($path,PATHINFO_EXTENSION))!=='pdf')return false;$root=realpath(ABSPATH);$real=realpath(ABSPATH.$path);return ($root&&$real&&is_file($real)&&is_readable($real)&&strpos($real,$root.DIRECTORY_SEPARATOR)===0)?$real:false;}
  private function scan($folders,$limit=2000){
   $root=realpath(ABSPATH);$found=array();if(!$root)return array();$folders=is_array($folders)?$folders:preg_split('/[\r\n,;]+/',(string)$folders);
-  foreach($folders as $folder){$folder=$this->clean_path($folder);if($folder==='')continue;$base=realpath(ABSPATH.$folder);if($this->has_symlink_component($folder)||!$base||strpos($base,$root.DIRECTORY_SEPARATOR)!==0||!is_dir($base))continue;
+  foreach($folders as $folder){$folder=$this->clean_path($folder);if($folder==='')continue;if($folder==='.'){$rootFiles=$this->all_pdfs($limit);foreach($rootFiles as $rootFile)$found[$rootFile]=$rootFile;continue;}$base=realpath(ABSPATH.$folder);if($this->has_symlink_component($folder)||!$base||strpos($base,$root.DIRECTORY_SEPARATOR)!==0||!is_dir($base))continue;
    try{$it=new RecursiveIteratorIterator(new RecursiveDirectoryIterator($base,FilesystemIterator::SKIP_DOTS));foreach($it as $f){if(!$f->isFile()||$f->isLink()||strtolower($f->getExtension())!=='pdf')continue;$real=$f->getRealPath();if($real&&strpos($real,$root.DIRECTORY_SEPARATOR)===0){$p=str_replace(DIRECTORY_SEPARATOR,'/',substr($real,strlen($root)+1));$found[$p]=$p;}if(count($found)>=$limit)break 2;}}catch(Throwable $e){}
   }return array_values($found);
  }
