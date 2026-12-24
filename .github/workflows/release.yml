@@ -24,6 +24,11 @@ jobs:
           tools: composer
       - name: Install PHP dependencies
         run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+      - name: Compile Ukrainian translation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext
+          msgfmt languages/ua-flipbook-uk_UA.po -o languages/ua-flipbook-uk_UA.mo
       - name: Vendor PDF.js locally
         run: |
           mkdir -p assets/vendor/pdfjs
