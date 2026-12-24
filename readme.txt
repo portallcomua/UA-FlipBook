@@ -3,7 +3,7 @@ Contributors: portallcomua
 Tags: pdf, flipbook, pdf-catalog, document-viewer, pdf-reader
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,9 @@ Features:
 * Scan folders and select individual PDF files.
 * Create catalogs automatically from folders.
 * Edit catalog names, descriptions and document titles.
-* Import external PDF files from HTTPS URLs.
+* Add external PDF HTTPS URLs in bulk, one URL per line, without copying the files to WordPress hosting.
+* Read external PDFs through a signed same-origin HTTP Range proxy; remote hosts do not need browser CORS support.
+* Extract and index text from external PDFs using temporary files that are deleted after processing.
 * Choose a cover PDF and preview page.
 * Display catalogs in Cards, Magazine or List layouts.
 * Set 2–6 columns.
@@ -48,7 +50,7 @@ No. Deleting a catalog removes its catalog record and search-index entries. Orig
 
 = Can I import PDFs from another server? =
 
-Yes. Use a public HTTPS URL. Redirects, private-network addresses and files larger than 50 MB are rejected.
+Yes. Add one public HTTPS PDF URL per line. The original PDF stays on its remote server; the reader uses a signed proxy and indexing uses temporary files only. Private-network addresses and files larger than 50 MB are rejected. Text-based PDFs are indexed; scanned image-only PDFs require OCR.
 
 = Does the plugin include the Freemius SDK? =
 
@@ -63,13 +65,16 @@ The plugin checks GitHub Releases through the standard WordPress plugin update m
 * UA Project Manager / PayBox at uaserver.pp.ua: checks the service status using the site domain and, if supplied, the purchaser email or legacy license key; retrieves checkout configuration; and handles Privat Envelope payment requests. A Privat request sends the purchaser identity, optional email and the required confirmation response to PayBox.
 * UA Project Manager advertising endpoint at uaserver.pp.ua: retrieves the optional footer advertisement for the <code>ua-flipbook</code> project.
 * GitHub API: checks the public UA-FlipBook repository for the latest release and update package.
-* When an administrator imports an external PDF, the plugin downloads the administrator-provided HTTPS URL to the site's uploads directory.
+* For external PDFs, the plugin requests the administrator-provided HTTPS URL through a secure proxy and downloads temporary copies only for text extraction; it does not save external PDF files to WordPress uploads.
 
 No payment credentials or Freemius SDK are embedded in this plugin.
 
 == Changelog ==
 
-= 1.0.0 =
+= 1.0.2 =
+* Keep external PDFs on their original servers; add a signed same-origin range proxy.
+* Queue full-text extraction from temporary external PDF downloads.
+* Add bulk external URL input and preserve custom titles.
 * Initial WordPress implementation of UA FlipBook.
 * PDF catalogs, scanning, CSV import/export and responsive reader.
 * PayBox license, checkout and Privat Envelope integration.
