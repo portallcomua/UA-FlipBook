@@ -41,7 +41,7 @@ final class UAFB_Importer {
         return $safe_url;
     }
 
-    public static function download($url) {
+    public static function download_to_temp($url) {
         if (!function_exists('curl_init')) {
             throw new RuntimeException(__('The cURL extension is required to import external PDFs.', 'ua-flipbook'));
         }
@@ -140,28 +140,9 @@ final class UAFB_Importer {
                 throw new RuntimeException(__('The remote response is not a valid PDF file.', 'ua-flipbook'));
             }
 
-            $uploads = wp_upload_dir();
-            if (!empty($uploads['error']) || empty($uploads['basedir'])) { @unlink($temp); throw new RuntimeException(__('WordPress uploads directory is unavailable.', 'ua-flipbook')); }
-            $root = realpath(ABSPATH);
-            $base = realpath($uploads['basedir']);
-            if (!$root || !$base || strpos($base, $root . DIRECTORY_SEPARATOR) !== 0) {
-                @unlink($temp);
-                throw new RuntimeException(__('The uploads directory must be inside the WordPress installation for safe PDF imports.', 'ua-flipbook'));
-            }
-            $directory = trailingslashit($uploads['basedir']) . 'ua-flipbook-imports';
-            if (!wp_mkdir_p($directory)) { @unlink($temp); throw new RuntimeException(__('Could not create the PDF import folder.', 'ua-flipbook')); }
-            $realDirectory = realpath($directory);
-            if (!$realDirectory || strpos($realDirectory, $root . DIRECTORY_SEPARATOR) !== 0) { @unlink($temp); throw new RuntimeException(__('The PDF import folder is outside the WordPress installation.', 'ua-flipbook')); }
-
-            $remotePath = rawurldecode((string) (wp_parse_url($currentUrl, PHP_URL_PATH) ?: 'catalog.pdf'));
-            $name = sanitize_file_name(basename($remotePath));
-            if (!$name || strtolower(pathinfo($name, PATHINFO_EXTENSION)) !== 'pdf') $name = 'external-catalog.pdf';
-            $name = substr($name, 0, 100);
-            $filename = substr(hash('sha256', $originalUrl), 0, 12) . '-' . $name;
-            $destination = trailingslashit($realDirectory) . $filename;
-            if (!is_file($destination) && !@rename($temp, $destination)) { @unlink($temp); throw new RuntimeException(__('Could not save the imported PDF.', 'ua-flipbook')); }
-            if (is_file($temp)) @unlink($temp);
-            return str_replace(DIRECTORY_SEPARATOR, '/', substr($destination, strlen($root) + 1));
+            // Keep the validated PDF in the system temp directory only.
+            // The caller must unlink this file in a finally block.
+            return $temp;
         }
         throw new RuntimeException(__('The external PDF URL could not be imported.', 'ua-flipbook'));
     }
