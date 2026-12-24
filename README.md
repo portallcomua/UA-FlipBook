@@ -51,5 +51,5 @@ GitHub Actions builds an installable ZIP on manual workflow dispatch. The packag
 
 ## Shortcodes
 
-- `[ua_flipbook_catalogs]` or `[ua_flipbook]`: show all published catalogs with the same cover-preview cards as the Joomla component.
-- `[ua_flipbook id="1"]`: embed one catalog and automatically open its selected PDF in the full-screen StPageFlip reader.
+- `[ua_flipbook_catalogs]` or `[ua_flipbook]`: show all published catalogs with cover previews.
+- `[ua_flipbook id="1"]`: show every PDF assigned to one catalog as selectable book cards; clicking a book opens it in the StPageFlip reader.
