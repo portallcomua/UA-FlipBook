@@ -4,6 +4,8 @@ if (!defined('ABSPATH')) { exit; }
 final class UAFB_Importer {
     public static function validate_remote_url($url) {
         $url = trim((string) $url);
+        $cache_key = 'uafb_remote_pdf_' . md5($url);
+        if (function_exists('get_transient') && get_transient($cache_key) === $url) { return $url; }
         $parts = wp_parse_url($url);
         if (!is_array($parts) || strtolower($parts['scheme'] ?? '') !== 'https' || empty($parts['host'])
             || isset($parts['user']) || isset($parts['pass']) || (isset($parts['port']) && (int) $parts['port'] !== 443)
@@ -34,7 +36,9 @@ final class UAFB_Importer {
         if (!$found) {
             throw new RuntimeException(__('External PDF host has no public IP address.', 'ua-flipbook'));
         }
-        return esc_url_raw($url, array('https'));
+        $safe_url = esc_url_raw($url, array('https'));
+        if (function_exists('set_transient')) { set_transient($cache_key, $safe_url, 6 * HOUR_IN_SECONDS); }
+        return $safe_url;
     }
 
     public static function download($url) {
