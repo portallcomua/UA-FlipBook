@@ -20,7 +20,8 @@ Development branch: feature/wordpress-flipbook-v1
 - Save last reading page in the visitor's browser.
 - CSV catalog import and export.
 - WordPress public document post type for native search and Google discovery; PDF text is extracted using the bundled PDF parser when available.
-- UA Project Manager / PayBox license status and domain whitelist check through the public `/upb/v1/status` endpoint.
+- Free/PRO status and domain whitelist check through the UA Project Manager / PayBox public `/upb/v1/status` endpoint; no separate license settings screen.
+- Admin plan summary with catalog usage, remaining Free quota and a purchase link loaded from the configured UA Project Manager service.
 - PayBox-hosted checkout link plus Privat Envelope request flow (identity/domain, optional Crimea confirmation, payment instructions and activation request). No Freemius SDK is embedded.
 - UA Project Manager footer advertisement.
 - GitHub Releases updater.
