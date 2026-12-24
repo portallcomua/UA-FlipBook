@@ -11,8 +11,8 @@ jQuery(function($){
    rows.replaceChildren();
    values.forEach(function(url){
     var row=document.createElement('p'),label=document.createElement('label'),input=document.createElement('input');
-    row.className='uafb-external-title-row';label.textContent='PDF title — '+url.split('/').pop();
-    input.type='text';input.className='widefat';input.maxLength=190;input.name='external_titles['+url+']';input.placeholder='Custom PDF title';input.value=previous[url]||titles[url]||'';input.dataset.externalTitleUrl=url;
+    row.className='uafb-external-title-row';label.textContent=((window.UAFBAdmin&&UAFBAdmin.externalTitleLabel)||'PDF title —')+' '+url.split('/').pop();
+    input.type='text';input.className='widefat';input.maxLength=190;input.name='external_titles['+url+']';input.placeholder=(window.UAFBAdmin&&UAFBAdmin.customPdfTitle)||'Custom PDF title';input.value=previous[url]||titles[url]||'';input.dataset.externalTitleUrl=url;
     label.appendChild(input);row.appendChild(label);rows.appendChild(row);
    });
   }
@@ -32,6 +32,7 @@ jQuery(function($){
   async function preview(){
    var current=++token,url=selectedUrl(),requested=Math.max(1,parseInt(pageInput.value||'1',10)||1);
    if(!url){status.textContent=status.dataset.selectLabel||'Select a PDF file.';canvas.width=canvas.height=0;return;}
+   try{if(new URL(url,window.location.href).origin!==window.location.origin){status.textContent=status.dataset.importLabel||'Save catalog first to import this external PDF.';canvas.width=canvas.height=0;return;}}catch(e){status.textContent=status.dataset.importLabel||'Save catalog first to import this external PDF.';return;}
    status.textContent=status.dataset.loadingLabel||'Loading PDF page…';
    try{
     var lib=await library();
