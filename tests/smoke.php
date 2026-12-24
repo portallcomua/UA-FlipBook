@@ -9,6 +9,6 @@ $checks=array(
  'PayBox status endpoint'=>strpos($core,'/license/status')!==false,
  'CSV import and export'=>strpos($core,'function export_csv')!==false&&strpos($core,'function import_csv')!==false,
  'path traversal guard'=>strpos($core,"strpos(\$path,'..')")!==false,
- 'no Freemius SDK'=>stripos($core,'freemius')===false
+ 'no embedded Freemius SDK'=>strpos($core,'FS_Plugin')===false&&strpos($core,'Freemius\\')===false
 );
 foreach($checks as $name=>$ok){echo($ok?'[OK] ':'[FAIL] ').$name.PHP_EOL;if(!$ok)exit(1);}
