@@ -128,3 +128,27 @@ msgstr "Керуйте PDF-каталогами та адаптивним пер
 
 msgid "Free version limit: 2 catalogs."
 msgstr "Обмеження безкоштовної версії: 2 каталоги."
+
+msgid "License / PRO"
+msgstr "Ліцензія / PRO"
+
+msgid "Cards"
+msgstr "Картки"
+
+msgid "Magazine"
+msgstr "Журнальний"
+
+msgid "List"
+msgstr "Список"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Далі"
+
+msgid "pages"
+msgstr "сторінок"
+
+msgid "Could not display this PDF. Download the original file instead."
+msgstr "Не вдалося відобразити цей PDF. Завантажте оригінальний файл."
