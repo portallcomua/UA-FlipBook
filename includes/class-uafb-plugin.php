@@ -6,7 +6,7 @@ final class UAFB_Plugin {
  public static function instance(){if(!self::$instance){self::$instance=new self();}return self::$instance;}
  private function __construct(){
   global $wpdb;$this->table=$wpdb->prefix.'uafb_catalogs';
-  add_action('init',array($this,'load_textdomain'),1);add_action('init',array($this,'register_document_type'));add_action('admin_menu',array($this,'admin_menu'));
+  add_action('init',array($this,'load_textdomain'),1);add_action('admin_init',array($this,'migrate_external_pdfs'),5);add_action('init',array($this,'register_document_type'));add_action('admin_menu',array($this,'admin_menu'));
   add_action('admin_enqueue_scripts',array($this,'admin_assets'));add_action('wp_enqueue_scripts',array($this,'front_assets'));
   add_shortcode('ua_flipbook',array($this,'shortcode'));add_shortcode('ua_flipbook_catalog',array($this,'shortcode'));
   foreach(array('save_catalog','delete_catalog','auto_catalogs','export_csv','import_csv','upload_pdfs') as $action){add_action('admin_post_uafb_'.$action,array($this,$action));}
@@ -40,6 +40,27 @@ final class UAFB_Plugin {
   try{$dir=new RecursiveDirectoryIterator($root,FilesystemIterator::SKIP_DOTS);$filter=new RecursiveCallbackFilterIterator($dir,function($f)use($root){if($f->isLink())return false;if($f->isDir()){$real=$f->getRealPath();if(!$real||strpos($real,$root.DIRECTORY_SEPARATOR)!==0)return false;$rel=trim(substr($real,strlen($root)),DIRECTORY_SEPARATOR);$parts=array_map('strtolower',explode(DIRECTORY_SEPARATOR,$rel));if(in_array($parts[0],array('wp-admin','wp-includes','cache','upgrade','backups','.git','vendor','node_modules'),true))return false;if(count($parts)>1&&$parts[0]==='wp-content'&&in_array($parts[1],array('upgrade','cache'),true))return false;return true;}return $f->isFile()&&strtolower($f->getExtension())==='pdf';});$it=new RecursiveIteratorIterator($filter);foreach($it as $f){$real=$f->getRealPath();if($real&&strpos($real,$root.DIRECTORY_SEPARATOR)===0){$p=str_replace(DIRECTORY_SEPARATOR,'/',substr($real,strlen($root)+1));$found[$p]=$p;}if(count($found)>=$limit)break;}}catch(Throwable $e){}
   natcasesort($found);return array_values($found);
  }
+ public function migrate_external_pdfs(){
+  if(!is_admin()||!current_user_can('manage_options')||get_option('uafb_external_pdf_migration_v2'))return;
+  global $wpdb;$errors=0;$changed=0;
+  foreach($this->rows() as $catalog){
+   $files=json_decode($catalog['files'],true);$files=is_array($files)?$files:array();$titles=json_decode($catalog['pdf_titles'],true);$titles=is_array($titles)?$titles:array();$map=array();$next=array();
+   foreach($files as $file){
+    $file=(string)$file;
+    if(filter_var($file,FILTER_VALIDATE_URL)){
+     try{$local=UAFB_Importer::download($file);$map[$file]=$local;$next[]=$local;if(!empty($titles[$file]))$titles[$local]=$titles[$file];$changed++;}
+     catch(Throwable $e){$next[]=$file;$errors++;}
+    }else{$next[]=$file;}
+   }
+   $cover=(string)($catalog['cover_file']??'');if(isset($map[$cover]))$cover=$map[$cover];
+   if($next!==$files||$cover!==(string)($catalog['cover_file']??'')){
+    $wpdb->update($this->table,array('files'=>wp_json_encode(array_values(array_unique($next))),'pdf_titles'=>wp_json_encode($titles),'cover_file'=>$cover,'modified'=>current_time('mysql')),array('id'=>(int)$catalog['id']));
+    $this->sync_index((int)$catalog['id']);
+   }
+  }
+  update_option('uafb_external_pdf_migration_v2',1,false);
+  update_option('uafb_external_pdf_migration_errors',$errors,false);
+ }
  public function documents($catalog){
   $files=json_decode($catalog['files'],true);$folders=json_decode($catalog['folders'],true);$files=is_array($files)?$files:array();$folders=is_array($folders)?$folders:array();$paths=array();
   foreach($files as $f){$f=(string)$f;if(filter_var($f,FILTER_VALIDATE_URL)){try{$f=UAFB_Importer::validate_remote_url($f);$paths[$f]=$f;}catch(Throwable $e){continue;}}else{$f=$this->clean_path($f);if($f&&$this->resolve($f))$paths[$f]=$f;}}foreach($this->scan($folders) as $f)$paths[$f]=$f;
@@ -48,7 +69,7 @@ final class UAFB_Plugin {
  }
  public function admin_page(){
   if(!current_user_can('manage_options'))return;$edit=isset($_GET['edit'])?$this->get(absint($_GET['edit'])):null;$catalogs=$this->rows();$available=$this->all_pdfs();$selected=$edit?(json_decode($edit['files'],true)?:array()):array();$external_selected=array_values(array_filter($selected,function($v){return filter_var($v,FILTER_VALIDATE_URL)!==false;}));$folders=$edit?(json_decode($edit['folders'],true)?:array()):array();$titles=$edit?(json_decode($edit['pdf_titles'],true)?:array()):array();$pro=$this->is_pro();$catalog_used=count($catalogs);$catalog_remaining=max(0,2-$catalog_used);$edit_pdf_files=$edit?(json_decode($edit['files'],true)?:array()):array();$edit_pdf_count=$edit?count(array_unique(array_merge($edit_pdf_files,$this->scan($folders)))):0;$pdf_remaining=max(0,10-$edit_pdf_count);$service=$this->service_data();$checkout=isset($service['checkout_url'])&&strpos($service['checkout_url'],'https://')===0?$service['checkout_url']:'';$privat=(!empty($service['privat_enabled'])&&isset($service['privat_url'])&&strpos($service['privat_url'],'https://')===0)?$service['privat_url']:'';?>
-  <div class="wrap uafb-admin"><h1><?php esc_html_e('UA FlipBook','ua-flipbook');?> <small>v<?php echo esc_html(UAFB_VERSION);?></small></h1><p><?php esc_html_e('Manage PDF catalogs and responsive page-turn books.','ua-flipbook');?></p>
+  <div class="wrap uafb-admin"><h1><?php esc_html_e('UA FlipBook','ua-flipbook');?> <small>v<?php echo esc_html(UAFB_VERSION);?></small></h1><p><?php esc_html_e('Manage PDF catalogs and responsive page-turn books.','ua-flipbook');?></p><?php $migrationErrors=(int)get_option('uafb_external_pdf_migration_errors',0);if($migrationErrors):?><div class="notice notice-warning"><p><?php echo esc_html(sprintf(__('Some existing external PDFs could not be imported (%d). Edit the affected catalog and save it again.','ua-flipbook'),$migrationErrors));?></p></div><?php endif;?>
   <section class="uafb-plan-status <?php echo $pro?'is-pro':'is-free';?>"><div><strong><?php echo $pro?esc_html__('PRO is active — unlimited catalogs and PDFs.','ua-flipbook'):esc_html__('Free plan: up to 2 catalogs and 10 PDFs per catalog.','ua-flipbook');?></strong><?php if(!$pro):?><p><?php echo esc_html(sprintf(__('Catalogs used: %1$d / 2. Remaining: %2$d.','ua-flipbook'),$catalog_used,$catalog_remaining));?></p><p><?php echo esc_html(sprintf(__('PDFs in this catalog: %1$d / 10. Remaining: %2$d.','ua-flipbook'),$edit_pdf_count,$pdf_remaining));?></p><?php endif;?></div><div class="uafb-plan-actions"><?php if(!$pro&&$checkout):?><a class="button button-primary" href="<?php echo esc_url($checkout);?>" target="_blank" rel="noopener"><?php esc_html_e('Buy PRO','ua-flipbook');?><?php if(!empty($service['price'])):?> — <?php echo esc_html($service['price']);?><?php endif;?></a><?php elseif(!$pro&&$privat):?><a class="button button-primary" href="<?php echo esc_url($privat);?>" target="_blank" rel="noopener"><?php esc_html_e('Buy PRO','ua-flipbook');?></a><?php elseif(!$pro):?><span class="description"><?php esc_html_e('Payment link is not configured in UA Project Manager.','ua-flipbook');?></span><?php endif;?></div></section>
   <div class="uafb-toolbar-admin"><form method="post" enctype="multipart/form-data" action="<?php echo esc_url(admin_url('admin-post.php'));?>"><input type="hidden" name="action" value="uafb_upload_pdfs"><?php wp_nonce_field('uafb_upload_pdfs');?><input type="file" name="pdf_files[]" accept="application/pdf,.pdf" multiple required><button class="button"><?php esc_html_e('Upload PDF files','ua-flipbook');?></button></form><form method="post" action="<?php echo esc_url(admin_url('admin-post.php'));?>"><input type="hidden" name="action" value="uafb_auto_catalogs"><?php wp_nonce_field('uafb_auto_catalogs');?><button class="button button-primary"><?php esc_html_e('Create catalogs automatically','ua-flipbook');?></button></form><a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=uafb_export_csv'),'uafb_export_csv'));?>"><?php esc_html_e('Export CSV','ua-flipbook');?></a><form method="post" enctype="multipart/form-data" action="<?php echo esc_url(admin_url('admin-post.php'));?>"><input type="hidden" name="action" value="uafb_import_csv"><?php wp_nonce_field('uafb_import_csv');?><input type="file" name="csv_file" accept=".csv" required><button class="button"><?php esc_html_e('Import CSV','ua-flipbook');?></button></form></div>
   <div class="uafb-admin-columns"><section class="uafb-panel"><h2><?php echo $edit?esc_html__('Edit catalog','ua-flipbook'):esc_html__('New catalog','ua-flipbook');?></h2><form method="post" action="<?php echo esc_url(admin_url('admin-post.php'));?>"><input type="hidden" name="action" value="uafb_save_catalog"><input type="hidden" name="id" value="<?php echo esc_attr($edit['id']??0);?>"><?php wp_nonce_field('uafb_save_catalog');?>
