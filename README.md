@@ -47,3 +47,8 @@ Folder paths are relative to the WordPress root. Path traversal, symlinks and pa
 ## Packaging
 
 GitHub Actions builds an installable ZIP on manual workflow dispatch. The package includes Composer dependencies and a local PDF.js runtime. Publishing a GitHub Release is a separate explicit workflow input.
+
+## Shortcodes
+
+- `[ua_flipbook_catalogs]` or `[ua_flipbook]`: show all published catalogs with the same cover-preview cards as the Joomla component.
+- `[ua_flipbook id="1"]`: embed one catalog and automatically open its selected PDF in the full-screen StPageFlip reader.
