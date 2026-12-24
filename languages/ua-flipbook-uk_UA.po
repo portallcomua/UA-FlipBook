@@ -239,3 +239,6 @@ msgstr "Спочатку збережіть каталог, щоб імпорт�
 
 msgid "Open %s"
 msgstr "Відкрити %s"
+
+msgid "Preparing PDF…"
+msgstr "Підготовка PDF…"
