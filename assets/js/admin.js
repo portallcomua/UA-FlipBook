@@ -2,6 +2,23 @@ jQuery(function($){
  $('.uafb-filter').on('input',function(){var q=$(this).val().toLowerCase();$('.uafb-file').each(function(){$(this).toggle($(this).data('path').indexOf(q)!==-1);});});
  $('.uafb-file input[type=checkbox]').on('change',function(){$(this).closest('.uafb-file').toggleClass('is-selected',this.checked);}).trigger('change');
  (function(){
+  var urls=document.querySelector('[data-external-urls]'),rows=document.querySelector('[data-external-title-rows]');
+  if(!urls||!rows)return;
+  var titles={};try{titles=JSON.parse(urls.dataset.existingTitles||'{}')||{};}catch(e){}
+  function sync(){
+   var values=Array.from(new Set(urls.value.split(/[\\r\\n]+/).map(function(v){return v.trim();}).filter(Boolean)));
+   var previous={};rows.querySelectorAll('[data-external-title-url]').forEach(function(input){previous[input.dataset.externalTitleUrl]=input.value;});
+   rows.replaceChildren();
+   values.forEach(function(url){
+    var row=document.createElement('p'),label=document.createElement('label'),input=document.createElement('input');
+    row.className='uafb-external-title-row';label.textContent='PDF title — '+url.split('/').pop();
+    input.type='text';input.className='widefat';input.maxLength=190;input.name='external_titles['+url+']';input.placeholder='Custom PDF title';input.value=previous[url]||titles[url]||'';input.dataset.externalTitleUrl=url;
+    label.appendChild(input);row.appendChild(label);rows.appendChild(row);
+   });
+  }
+  urls.addEventListener('input',sync);sync();
+ })();
+ (function(){
   var pageInput=document.querySelector('[data-cover-page]'),canvas=document.querySelector('[data-cover-canvas]'),status=document.querySelector('[data-cover-status]'),select=document.querySelector('[data-cover-file-select]');
   if(!pageInput||!canvas||!status||!select)return;
   var pdf=null,token=0,libPromise=null;
