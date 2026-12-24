@@ -11,7 +11,7 @@ $checks=array(
  'path traversal guard'=>strpos($core,"strpos(\$path,'..')")!==false,
  'external PDF URL validation'=>is_file(__DIR__.'/../includes/class-uafb-importer.php') && strpos(file_get_contents(__DIR__.'/../includes/class-uafb-importer.php'),'function validate_remote_url')!==false && strpos(file_get_contents(__DIR__.'/../includes/class-uafb-importer.php'),'FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE')!==false,
  'external PDFs are imported on save'=>strpos($core,'UAFB_Importer::download($external_url)')!==false,
- 'external PDFs remain editable'=>strpos($core,'$external_selected=array_values(array_filter($selected')!==false,
+ 'external PDF import URLs remain editable'=>strpos($core,'$external_selected=array_values(array_filter($selected')!==false,
  'external PDFs indexed without server-side download'=>strpos($core,'$localPath=empty($d[\'external\'])?$this->resolve($d[\'path\']):false')!==false,
  'no embedded Freemius SDK'=>strpos($core,'FS_Plugin')===false&&strpos($core,'Freemius\\')===false,
  'PayBox uses real status endpoint'=>strpos($core,"self::API.'/status'")!==false&&strpos($core,"self::API.'/license/status'")===false,
@@ -42,10 +42,11 @@ $checks=array(
  'admin cover preview is available'=>strpos($core,'data-cover-canvas')!==false&&strpos($core,'data-cover-prev')!==false&&strpos(file_get_contents(__DIR__.'/../assets/js/admin.js'),'lib.getDocument')!==false,
  'admin supports multi-PDF upload'=>strpos($core,'function upload_pdfs')!==false&&strpos($core,'media_handle_upload')!==false,
  'external PDFs are imported to same-origin storage'=>strpos($core,'UAFB_Importer::download($external_url)')!==false,
- 'external PDF custom titles map to imported files'=>strpos($core,'$titles[$local]=$custom')!==false,
+ 'external PDF custom titles map to imported files'=>strpos($core,'$titles[$local]=$custom')!==false&&strpos($core,'external_title_urls')!==false,
  'catalog cards open reader across whole block'=>strpos($core,'role=\"button\" tabindex=\"0\"')!==false&&strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'card.addEventListener(\'click\'')!==false,
  'separate direct PDF link removed'=>strpos($core,'uafb-pdf-direct')===false,
  'PDF.js and PageFlip runtime URLs are configured'=>strpos($core,'UAFB_PAGEFLIP_URL')!==false&&strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'UAFB_PAGEFLIP_URL')!==false,
- 'cover previews are lazy-loaded'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'IntersectionObserver')!==false
+ 'cover previews are lazy-loaded'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'IntersectionObserver')!==false,
+ 'selected cover is the first PDF card'=>strpos($core,'usort($docs,function($a,$b)use($coverRaw)')!==false
 );
 foreach($checks as $name=>$ok){echo($ok?'[OK] ':'[FAIL] ').$name.PHP_EOL;if(!$ok)exit(1);}
