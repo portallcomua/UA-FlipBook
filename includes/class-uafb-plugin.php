@@ -104,6 +104,7 @@ final class UAFB_Plugin {
   return $this->catalogs_shortcode($atts);
  }
  public function catalogs_shortcode($atts=array()){
+  if(!empty($_GET['uafb_catalog']))return $this->shortcode(array('id'=>absint($_GET['uafb_catalog'])));
   $atts=shortcode_atts(array('columns'=>3),$atts);$catalogs=array_values(array_filter($this->rows(),function($c){return (int)$c['published']===1;}));
   if(!$this->is_pro())$catalogs=array_slice($catalogs,0,2);
   if(!$catalogs)return '';wp_enqueue_style('uafb-front');wp_enqueue_script('uafb-front');$cols=max(2,min(6,absint($atts['columns'])?:3));$base=get_permalink();if(!$base)$base=home_url('/');
