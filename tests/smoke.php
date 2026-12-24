@@ -45,7 +45,7 @@ $checks=array(
  'StPageFlip is bundled in preview build'=>strpos(file_get_contents(__DIR__.'/../.github/workflows/build-preview.yml'),'page-flip@2.0.7')!==false,
  'StPageFlip is bundled in release build'=>strpos(file_get_contents(__DIR__.'/../.github/workflows/release.yml'),'page-flip@2.0.7')!==false,
  'external PDF custom titles map to imported files'=>strpos($core,'$titles[$local]=$custom')!==false&&strpos($core,'external_title_urls')!==false,
- 'catalog list opens selected catalog reader'=>strpos($core,'add_query_arg(\'uafb_catalog\'')!==false&&strpos($core,'data-cover-url=')!==false&&strpos($core,'data-auto-open=\"1\"')!==false,
+ 'catalog list opens selected catalog reader'=>strpos($core,'add_query_arg(\\'uafb_catalog\\'')!==false&&strpos($core,'data-cover-url=')!==false&&strpos($core,'data-auto-open="1"')!==false,
  'separate direct PDF link removed'=>strpos($core,'uafb-pdf-direct')===false,
  'PDF.js and PageFlip runtime URLs are configured'=>strpos($core,'UAFB_PAGEFLIP_URL')!==false&&strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'UAFB_PAGEFLIP_URL')!==false,
  'cover previews are lazy-loaded'=>strpos(file_get_contents(__DIR__.'/../assets/js/flipbook.js'),'IntersectionObserver')!==false,
