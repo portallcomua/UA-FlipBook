@@ -41,11 +41,19 @@ final class UAFB_Search
         $chunks = [];
         $total = 0;
         foreach ($pdfs as $pdf) {
-            $real = UAFB_DB::resolve_safe_pdf((string) $pdf['path']);
-            if ($real === '' || (int) filesize($real) > self::MAX_PDF_BYTES) {
-                continue;
-            }
+            $temp_file = '';
+            $real = '';
             try {
+                if (!empty($pdf['remote'])) {
+                    $fetched = UAFB_DB::fetch_remote_pdf_temp((string) $pdf['path'], self::MAX_PDF_BYTES);
+                    $temp_file = (string) $fetched['path'];
+                    $real = $temp_file;
+                } else {
+                    $real = UAFB_DB::resolve_safe_pdf((string) $pdf['path']);
+                    if ($real === '' || (int) filesize($real) > self::MAX_PDF_BYTES) {
+                        continue;
+                    }
+                }
                 $doc = $parser->parseFile($real);
                 $text = trim((string) preg_replace('/\s+/u', ' ', (string) $doc->getText()));
                 if ($text === '') {
@@ -57,7 +65,11 @@ final class UAFB_Search
                     break;
                 }
             } catch (\Throwable $e) {
-                // Skip encrypted or malformed PDFs without aborting the catalog index.
+                // Skip unreachable, oversized, encrypted or malformed PDFs without aborting the catalog index.
+            } finally {
+                if ($temp_file !== '' && is_file($temp_file)) {
+                    @unlink($temp_file);
+                }
             }
         }
 

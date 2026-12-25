@@ -17,6 +17,22 @@ final class UAFB_Admin
         add_action('admin_enqueue_scripts', [self::class, 'enqueue_assets']);
         add_action('admin_init', [self::class, 'handle_actions']);
         add_filter('plugin_action_links_' . UAFB_PLUGIN_BASENAME, [self::class, 'plugin_action_links']);
+        add_action('wp_ajax_uafb_pdf_proxy', [self::class, 'handle_admin_pdf_proxy']);
+    }
+
+    public static function handle_admin_pdf_proxy(): void
+    {
+        if (!current_user_can('manage_options')) {
+            status_header(403);
+            exit('Forbidden.');
+        }
+        check_admin_referer('uafb_pdf_proxy');
+        $url = isset($_GET['url']) ? trim((string) wp_unslash($_GET['url'])) : '';
+        if (!UAFB_DB::is_remote_url($url)) {
+            status_header(400);
+            exit('Invalid URL.');
+        }
+        UAFB_DB::stream_remote_pdf($url, false);
     }
 
     public static function register_menu(): void
@@ -452,7 +468,8 @@ final class UAFB_Admin
 
         $files = array_values(array_unique(array_merge($selected_files, $manual_files)));
 
-        // Optional external HTTPS PDF download (SSRF-protected in UAFB_DB).
+        // External HTTPS PDFs: keep as remote link by default (no hosting disk usage).
+        $keep_remote = !empty($_POST['external_keep_remote']);
         $external_raw = (string) wp_unslash($_POST['external_urls'] ?? '');
         $external_lines = preg_split('/\R+/', trim($external_raw)) ?: [];
         foreach ($external_lines as $line) {
@@ -461,9 +478,14 @@ final class UAFB_Admin
                 continue;
             }
             try {
-                $downloaded = UAFB_DB::download_external_pdf($url);
-                if ($downloaded !== '') {
-                    $files[] = $downloaded;
+                if ($keep_remote) {
+                    UAFB_DB::validate_remote_url($url);
+                    $files[] = esc_url_raw($url, ['https']);
+                } else {
+                    $downloaded = UAFB_DB::download_external_pdf($url);
+                    if ($downloaded !== '') {
+                        $files[] = $downloaded;
+                    }
                 }
             } catch (\Throwable $e) {
                 self::add_notice('warning', UAFB_I18n::t('external_import_failed', esc_url_raw($url), $e->getMessage()));
@@ -545,7 +567,7 @@ final class UAFB_Admin
         }
 
         $upload_info = UAFB_DB::upload_dir();
-        $target_dir = rtrim((string) ($upload_info['path'] ?? ''), '/\\');
+        $target_dir = rtrim((string) ($upload_info['dir'] ?? ''), '/\\');
         if ($target_dir === '' || (!is_dir($target_dir) && !wp_mkdir_p($target_dir))) {
             self::add_notice('error', UAFB_I18n::t('import_folder_failed'));
             self::redirect_back();
@@ -665,9 +687,10 @@ final class UAFB_Admin
             : 'grid';
 
         $available_files = UAFB_DB::scan_site_pdfs();
-        $preview_pdf_url = $cover_file !== ''
-            ? UAFB_DB::path_to_url($cover_file)
-            : ($files ? UAFB_DB::path_to_url($files[0]) : '');
+        $first_preview = $cover_file !== '' ? $cover_file : ($files[0] ?? '');
+        $preview_pdf_url = $first_preview !== ''
+            ? (UAFB_DB::is_remote_url($first_preview) ? UAFB_DB::admin_proxy_url($first_preview) : UAFB_DB::path_to_url($first_preview))
+            : '';
 
         $total_pdfs = 0;
         $counts_by_id = [];
@@ -829,7 +852,7 @@ final class UAFB_Admin
                                 <?php
                                 $cover_options = array_values(array_unique(array_merge($files, $available_files)));
                                 foreach ($cover_options as $rel):
-                                    $url = UAFB_DB::path_to_url($rel);
+                                    $url = UAFB_DB::is_remote_url($rel) ? UAFB_DB::admin_proxy_url($rel) : UAFB_DB::path_to_url($rel);
                                     ?>
                                     <option value="<?php echo esc_attr($rel); ?>" data-pdf-url="<?php echo esc_attr($url); ?>" <?php selected($cover_file, $rel); ?>>
                                         <?php echo esc_html($rel); ?>
@@ -864,7 +887,7 @@ final class UAFB_Admin
                         </div>
                     </div>
 
-                    <details style="margin:12px 0;">
+                    <details open style="margin:12px 0;">
                         <summary><?php echo esc_html(UAFB_I18n::t('advanced_sources')); ?></summary>
                         <div style="margin-top:10px;">
                             <div class="uafb-field">
@@ -876,6 +899,13 @@ final class UAFB_Admin
                                 <label for="uafb-external-urls"><?php echo esc_html(UAFB_I18n::t('external_urls')); ?></label>
                                 <textarea id="uafb-external-urls" name="external_urls" rows="2" placeholder="https://example.com/catalog.pdf"></textarea>
                                 <p class="description"><?php echo esc_html(UAFB_I18n::t('external_urls_help')); ?></p>
+                            </div>
+                            <div class="uafb-field">
+                                <label style="font-weight:500;">
+                                    <input type="checkbox" name="external_keep_remote" value="1" checked>
+                                    <?php echo esc_html(UAFB_I18n::t('external_keep_remote')); ?>
+                                </label>
+                                <p class="description"><?php echo esc_html(UAFB_I18n::t('external_keep_remote_help')); ?></p>
                             </div>
                         </div>
                     </details>
@@ -890,7 +920,8 @@ final class UAFB_Admin
                     <details style="margin:12px 0;">
                         <summary><?php echo esc_html(UAFB_I18n::t('manual_files')); ?></summary>
                         <div class="uafb-field" style="margin-top:10px;">
-                            <textarea name="manual_files" rows="3" placeholder="wp-content/uploads/2026/sample.pdf"><?php echo esc_textarea(implode("\n", $files)); ?></textarea>
+                            <textarea name="manual_files" rows="3" placeholder="wp-content/uploads/catalogs/book.pdf&#10;https://example.com/catalog.pdf"><?php echo esc_textarea(implode("\n", $files)); ?></textarea>
+                            <p class="description"><?php echo esc_html(UAFB_I18n::t('manual_files_help')); ?></p>
                         </div>
                     </details>
 

@@ -11,6 +11,7 @@ final class UAFB_Frontend
     {
         add_action('init', [self::class, 'register_rewrite']);
         add_filter('query_vars', [self::class, 'register_query_vars']);
+        add_action('template_redirect', [self::class, 'maybe_stream_remote_proxy'], 5);
         add_action('template_redirect', [self::class, 'maybe_render_standalone_reader']);
         add_filter('script_loader_tag', [self::class, 'add_module_type'], 10, 3);
         add_shortcode('uaflipbook_catalogs', [self::class, 'shortcode_catalogs']);
@@ -29,6 +30,9 @@ final class UAFB_Frontend
         $vars[] = 'uaflipbook_view';
         $vars[] = 'uaflipbook_id';
         $vars[] = 'uafb_embed';
+        $vars[] = 'uaflipbook_proxy';
+        $vars[] = 'uafb_id';
+        $vars[] = 'uafb_idx';
         return $vars;
     }
 
@@ -86,6 +90,32 @@ final class UAFB_Frontend
         return (string) ob_get_clean();
     }
 
+    public static function maybe_stream_remote_proxy(): void
+    {
+        if (empty($_GET['uaflipbook_proxy']) && get_query_var('uaflipbook_proxy') !== '1') {
+            return;
+        }
+        $id = isset($_GET['uafb_id']) ? max(0, (int) $_GET['uafb_id']) : max(0, (int) get_query_var('uafb_id'));
+        $idx = isset($_GET['uafb_idx']) ? max(0, (int) $_GET['uafb_idx']) : max(0, (int) get_query_var('uafb_idx'));
+        $catalog = UAFB_DB::get($id);
+        if (!$catalog || (int) $catalog->published !== 1) {
+            status_header(404);
+            exit('Catalog not found.');
+        }
+        $files = json_decode((string) $catalog->files, true) ?: [];
+        $folders = json_decode((string) ($catalog->folders ?? ''), true) ?: [];
+        $titles = json_decode((string) ($catalog->pdf_titles ?? ''), true) ?: [];
+        $cover_file = trim((string) ($catalog->cover_file ?? ''));
+        $preview_page = max(1, (int) ($catalog->preview_page ?? 1));
+        $pdfs = UAFB_DB::collect_pdfs($files, $folders, $titles, $cover_file, $preview_page, 0);
+        $entry = $pdfs[$idx] ?? null;
+        if (!$entry || empty($entry['remote']) || empty($entry['path'])) {
+            status_header(404);
+            exit('PDF not found.');
+        }
+        UAFB_DB::stream_remote_pdf((string) $entry['path'], true);
+    }
+
     public static function maybe_render_standalone_reader(): void
     {
         $view = (string) get_query_var('uaflipbook_view');
@@ -134,7 +164,7 @@ final class UAFB_Frontend
         $cover_file = trim((string) ($catalog->cover_file ?? ''));
         $preview_page = max(1, (int) ($catalog->preview_page ?? 1));
 
-        $pdfs = UAFB_DB::collect_pdfs($files, $folders, $titles, $cover_file, $preview_page);
+        $pdfs = UAFB_DB::collect_pdfs($files, $folders, $titles, $cover_file, $preview_page, (int) $catalog->id);
         if (!UAFB_License::is_pro()) {
             $pdfs = array_slice($pdfs, 0, 10);
         }
@@ -198,6 +228,15 @@ final class UAFB_Frontend
                 </div>
             </div>
         </div>
+        <?php
+        $seo_text = trim((string) ($catalog->indexed_text ?? ''));
+        if ($seo_text !== ''):
+            ?>
+            <details class="uafb-seo-text">
+                <summary><?php echo esc_html(UAFB_I18n::t('seo_text_heading')); ?></summary>
+                <div class="uafb-seo-text-body"><?php echo esc_html($seo_text); ?></div>
+            </details>
+        <?php endif; ?>
         <?php echo self::render_footer_ad(); ?>
         <?php
         return (string) ob_get_clean();
@@ -227,7 +266,7 @@ final class UAFB_Frontend
                     $folders = json_decode((string) ($item->folders ?? ''), true) ?: [];
                     $cover_file = trim((string) ($item->cover_file ?? ''));
                     $preview_page = max(1, (int) ($item->preview_page ?? 1));
-                    $pdfs = UAFB_DB::collect_pdfs($files, $folders, [], $cover_file, $preview_page);
+                    $pdfs = UAFB_DB::collect_pdfs($files, $folders, [], $cover_file, $preview_page, (int) $item->id);
                     $preview_url = $pdfs[0]['url'] ?? '';
                     $url = self::catalog_url((int) $item->id);
                     ?>

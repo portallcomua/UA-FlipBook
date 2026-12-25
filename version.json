@@ -1,11 +1,11 @@
 {
   "name": "UA FlipBook",
   "slug": "ua-flipbook",
-  "version": "1.0.0",
-  "package": "https://github.com/portallcomua/UA-FlipBook/releases/download/v1.0.0/ua-flipbook-1.0.0.zip",
-  "sha256": "f9b6359043ea60452914f05178fa1a2c2d3a2de9ba309c5fde0c2fe6df97a3e5",
+  "version": "1.1.0",
+  "package": "https://github.com/portallcomua/UA-FlipBook/releases/download/v1.1.0/ua-flipbook-1.1.0.zip",
+  "sha256": "5adaf68c1db72c83fe16d8c32312f1b6cb25fb3261cf23309a19415705064035",
   "requires": "6.0",
   "tested": "6.7",
   "requires_php": "8.1",
-  "changelog": "Initial WordPress release with full feature and design parity to UA FlipBook for Joomla v1.3.1: realistic PageFlip/PDF.js viewer, auto-generated covers, grid/list/magazine layouts, CSV import/export, PDF full-text search (smalot/pdfparser), bilingual UK/EN localization, UA Project Manager licensing & footer banner, and GitHub auto-updates."
+  "changelog": "Remote external HTTPS PDFs without saving files to hosting disk: SSRF-hardened streaming proxy for viewer & auto covers, one-time temp PDF text extraction for site search, and accessible collapsible document text for Google indexing. Also fixes PDF upload directory key."
 }
