@@ -1,0 +1,46 @@
+name: Lint & Release UA FlipBook
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP 8.1
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+      - name: PHP Syntax Check
+        run: |
+          find ua-flipbook -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
+
+  release:
+    needs: lint
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build WordPress plugin archive
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          ZIP_NAME="ua-flipbook-${VER}.zip"
+          zip -r "$ZIP_NAME" ua-flipbook -x '*.DS_Store' '*__MACOSX*'
+          sha256sum "$ZIP_NAME" | awk '{print $1}' > "${ZIP_NAME}.sha256"
+          echo "ZIP_NAME=$ZIP_NAME" >> "$GITHUB_ENV"
+          echo "VER=$VER" >> "$GITHUB_ENV"
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ env.ZIP_NAME }}
+            ${{ env.ZIP_NAME }}.sha256
+          generate_release_notes: true
