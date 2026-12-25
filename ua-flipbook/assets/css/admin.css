@@ -1,0 +1,27 @@
+.uafb-admin { max-width: 1180px; }
+.uafb-admin-card { background: #fff; border: 1px solid #dcdcde; border-radius: 10px; padding: 18px 20px; margin: 16px 0; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }
+.uafb-admin-card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+.uafb-admin-card summary { font-weight: 600; cursor: pointer; font-size: 1rem; }
+.uafb-status { border-radius: 10px; padding: 16px 20px; margin: 16px 0; border: 1px solid #c3c4c7; }
+.uafb-status-free { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+.uafb-status-pro { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.uafb-status p { margin: 6px 0; }
+.uafb-actions-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.uafb-btn-accent { background: linear-gradient(120deg, #f59e0b, #ea580c) !important; border-color: #d97706 !important; color: #fff !important; font-weight: 600 !important; }
+.uafb-btn-accent:hover { background: linear-gradient(120deg, #fbbf24, #f97316) !important; }
+.uafb-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.uafb-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.uafb-field { margin-bottom: 12px; }
+.uafb-field label { display: block; font-weight: 600; margin-bottom: 5px; }
+.uafb-field input[type="text"], .uafb-field input[type="email"], .uafb-field input[type="password"], .uafb-field input[type="number"], .uafb-field select, .uafb-field textarea { width: 100%; max-width: 100%; box-sizing: border-box; }
+.uafb-cover-box { border: 1px solid #dcdcde; border-radius: 8px; padding: 12px; text-align: center; min-height: 180px; background: #f5f5f5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.uafb-cover-box canvas { max-width: 100%; max-height: 260px; background: #fff; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12); }
+.uafb-file-scroll { border: 1px solid #dcdcde; border-radius: 8px; padding: 10px 12px; max-height: 300px; overflow: auto; background: #fcfcfd; }
+.uafb-file-scroll label { display: block; padding: 3px 0; font-weight: 400; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; }
+.uafb-title-row { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(220px, 1.3fr); gap: 12px; align-items: center; margin-bottom: 8px; }
+.uafb-title-row label { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; margin: 0; font-weight: 400; word-break: break-all; }
+.uafb-footer-ad-admin { margin-top: 22px; padding-top: 14px; border-top: 1px solid #dcdcde; text-align: center; }
+.uafb-footer-ad-admin img { max-width: 100%; height: auto; margin-top: 8px; }
+.uafb-badge-pub { color: #047857; font-weight: 600; }
+.uafb-badge-unpub { color: #b45309; font-weight: 600; }
+@media (max-width: 820px) { .uafb-grid-3, .uafb-grid-2, .uafb-title-row { grid-template-columns: 1fr; } }
